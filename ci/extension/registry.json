@@ -693,43 +693,7 @@
       "repo": "wuyuzaddd/combinewrt-packages",
       "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
       "subdir": "."
-    },
-    {
-      "name": "luci-i18n-nginx-zh-cn",
-      "source": "extension",
-      "pin": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
-      "license": "WTFPL",
-      "publicAllowed": true,
-      "strategy": "binary",
-      "targets": [
-        "x86/64"
-      ],
-      "patches": [],
-      "binary": {
-        "url": "https://github.com/wuyuzaddd/combinewrt-packages/releases/download/i18n-zh-cn-2026-11-29-r2/luci-i18n-zh-cn-2026-11-29-r2.tar.gz",
-        "sha256": "1e2a3acf86eb9011ea8a4af02058cda514ccefb0328de1f5a6cf6b579999764f",
-        "apkPrefix": "luci-i18n-nginx-zh-cn",
-        "version": "27.150.62553-r1",
-        "arch": "noarch",
-        "depends": [
-          "libc",
-          "luci-app-nginx"
-        ],
-        "description": "Simplified Chinese translations for luci-app-nginx",
-        "sourceRepo": "wuyuzaddd/combinewrt-packages",
-        "sourceCommit": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
-        "sourcePath": "."
-      },
-      "i18n": {
-        "status": "curated",
-        "title": "nginx 简体中文",
-        "description": "nginx 面板的简体中文语言包（lmo 33 条）。"
-      },
-      "repo": "wuyuzaddd/combinewrt-packages",
-      "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
-      "subdir": "."
-    },
-    {
+    },{
       "name": "luci-i18n-netspeedtest-zh-cn",
       "source": "extension",
       "pin": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
@@ -763,41 +727,5 @@
       "repo": "wuyuzaddd/combinewrt-packages",
       "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
       "subdir": "."
-    },
-    {
-      "name": "luci-i18n-nginx-manager-zh-cn",
-      "source": "extension",
-      "pin": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
-      "license": "GPL-2.0-only",
-      "publicAllowed": true,
-      "strategy": "binary",
-      "targets": [
-        "x86/64"
-      ],
-      "patches": [],
-      "binary": {
-        "url": "https://github.com/wuyuzaddd/combinewrt-packages/releases/download/i18n-zh-cn-2026-11-29-r2/luci-i18n-zh-cn-2026-11-29-r2.tar.gz",
-        "sha256": "1e2a3acf86eb9011ea8a4af02058cda514ccefb0328de1f5a6cf6b579999764f",
-        "apkPrefix": "luci-i18n-nginx-manager-zh-cn",
-        "version": "27.150.62553-r1",
-        "arch": "noarch",
-        "depends": [
-          "libc",
-          "luci-app-nginx-manager"
-        ],
-        "description": "Simplified Chinese translations for luci-app-nginx-manager",
-        "sourceRepo": "wuyuzaddd/combinewrt-packages",
-        "sourceCommit": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
-        "sourcePath": "."
-      },
-      "i18n": {
-        "status": "curated",
-        "title": "nginx-manager 简体中文",
-        "description": "nginx-manager 面板的简体中文语言包（lmo 9 条）。"
-      },
-      "repo": "wuyuzaddd/combinewrt-packages",
-      "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
-      "subdir": "."
-    }
-  ]
+    }]
 }
