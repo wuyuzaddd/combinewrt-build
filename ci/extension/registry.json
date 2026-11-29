@@ -553,6 +553,251 @@
       "repo": "sbwml/luci-app-mosdns",
       "ref": "a8a6caffe04167dbb17407a63463eb4ce7243873",
       "subdir": "."
+    },
+    {
+      "name": "luci-i18n-mosdns-zh-cn",
+      "source": "extension",
+      "pin": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "license": "GPL-3.0-only",
+      "publicAllowed": true,
+      "strategy": "binary",
+      "targets": [
+        "x86/64"
+      ],
+      "patches": [],
+      "binary": {
+        "url": "https://github.com/wuyuzaddd/combinewrt-packages/releases/download/i18n-zh-cn-2026-11-29/luci-i18n-zh-cn-2026-11-29.tar.gz",
+        "sha256": "aca1d945a5ecd4abb7f9b3d840172165f954030ce1de3c630b125bfc103a4240",
+        "apkPrefix": "luci-i18n-mosdns-zh-cn",
+        "version": "1.7.15-r1",
+        "arch": "noarch",
+        "depends": [
+          "libc",
+          "luci-app-mosdns"
+        ],
+        "description": "Simplified Chinese translations for luci-app-mosdns",
+        "sourceRepo": "wuyuzaddd/combinewrt-packages",
+        "sourceCommit": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+        "sourcePath": "."
+      },
+      "i18n": {
+        "status": "curated",
+        "title": "MOSDNS 简体中文",
+        "description": "MOSDNS 面板 1.7.15 的简体中文语言包（lmo 243 条）。"
+      },
+      "repo": "wuyuzaddd/combinewrt-packages",
+      "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "subdir": "."
+    },
+    {
+      "name": "luci-i18n-fwlive-zh-cn",
+      "source": "extension",
+      "pin": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "license": "Apache-2.0",
+      "publicAllowed": true,
+      "strategy": "binary",
+      "targets": [
+        "x86/64"
+      ],
+      "patches": [],
+      "binary": {
+        "url": "https://github.com/wuyuzaddd/combinewrt-packages/releases/download/i18n-zh-cn-2026-11-29/luci-i18n-zh-cn-2026-11-29.tar.gz",
+        "sha256": "aca1d945a5ecd4abb7f9b3d840172165f954030ce1de3c630b125bfc103a4240",
+        "apkPrefix": "luci-i18n-fwlive-zh-cn",
+        "version": "0.1.55-r74",
+        "arch": "noarch",
+        "depends": [
+          "libc",
+          "luci-app-fwlive"
+        ],
+        "description": "Simplified Chinese translations for luci-app-fwlive",
+        "sourceRepo": "wuyuzaddd/combinewrt-packages",
+        "sourceCommit": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+        "sourcePath": "."
+      },
+      "i18n": {
+        "status": "curated",
+        "title": "fwLive 简体中文",
+        "description": "防火墙实时日志面板的简体中文语言包（lmo 238 条），由上游 po 生成。"
+      },
+      "repo": "wuyuzaddd/combinewrt-packages",
+      "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "subdir": "."
+    },
+    {
+      "name": "luci-i18n-quickstart-zh-cn",
+      "source": "extension",
+      "pin": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "license": "GPL-2.0-only",
+      "publicAllowed": true,
+      "strategy": "binary",
+      "targets": [
+        "x86/64"
+      ],
+      "patches": [],
+      "binary": {
+        "url": "https://github.com/wuyuzaddd/combinewrt-packages/releases/download/i18n-zh-cn-2026-11-29/luci-i18n-zh-cn-2026-11-29.tar.gz",
+        "sha256": "aca1d945a5ecd4abb7f9b3d840172165f954030ce1de3c630b125bfc103a4240",
+        "apkPrefix": "luci-i18n-quickstart-zh-cn",
+        "version": "0.17.1_rc20261028-r7",
+        "arch": "noarch",
+        "depends": [
+          "libc",
+          "luci-app-quickstart"
+        ],
+        "description": "Simplified Chinese translations for luci-app-quickstart",
+        "sourceRepo": "wuyuzaddd/combinewrt-packages",
+        "sourceCommit": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+        "sourcePath": "."
+      },
+      "i18n": {
+        "status": "curated",
+        "title": "快速设置 简体中文",
+        "description": "quickstart 面板的简体中文语言包（lmo 11 条），补齐缺失 lmo 导致的英文回退。"
+      },
+      "repo": "wuyuzaddd/combinewrt-packages",
+      "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "subdir": "."
+    },
+    {
+      "name": "luci-i18n-alpha-config-zh-cn",
+      "source": "extension",
+      "pin": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "license": "Apache-2.0",
+      "publicAllowed": true,
+      "strategy": "binary",
+      "targets": [
+        "x86/64"
+      ],
+      "patches": [],
+      "binary": {
+        "url": "https://github.com/wuyuzaddd/combinewrt-packages/releases/download/i18n-zh-cn-2026-11-29/luci-i18n-zh-cn-2026-11-29.tar.gz",
+        "sha256": "aca1d945a5ecd4abb7f9b3d840172165f954030ce1de3c630b125bfc103a4240",
+        "apkPrefix": "luci-i18n-alpha-config-zh-cn",
+        "version": "27.289.47563~135c5c2",
+        "arch": "noarch",
+        "depends": [
+          "libc",
+          "luci-app-alpha-config"
+        ],
+        "description": "Simplified Chinese translations for luci-app-alpha-config",
+        "sourceRepo": "wuyuzaddd/combinewrt-packages",
+        "sourceCommit": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+        "sourcePath": "."
+      },
+      "i18n": {
+        "status": "curated",
+        "title": "Alpha 配置简体中文",
+        "description": "Alpha 主题配置面板的简体中文语言包（lmo 52 条）。"
+      },
+      "repo": "wuyuzaddd/combinewrt-packages",
+      "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "subdir": "."
+    },
+    {
+      "name": "luci-i18n-nginx-zh-cn",
+      "source": "extension",
+      "pin": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "license": "WTFPL",
+      "publicAllowed": true,
+      "strategy": "binary",
+      "targets": [
+        "x86/64"
+      ],
+      "patches": [],
+      "binary": {
+        "url": "https://github.com/wuyuzaddd/combinewrt-packages/releases/download/i18n-zh-cn-2026-11-29/luci-i18n-zh-cn-2026-11-29.tar.gz",
+        "sha256": "aca1d945a5ecd4abb7f9b3d840172165f954030ce1de3c630b125bfc103a4240",
+        "apkPrefix": "luci-i18n-nginx-zh-cn",
+        "version": "27.150.62553~79d9f36",
+        "arch": "noarch",
+        "depends": [
+          "libc",
+          "luci-app-nginx"
+        ],
+        "description": "Simplified Chinese translations for luci-app-nginx",
+        "sourceRepo": "wuyuzaddd/combinewrt-packages",
+        "sourceCommit": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+        "sourcePath": "."
+      },
+      "i18n": {
+        "status": "curated",
+        "title": "nginx 简体中文",
+        "description": "nginx 面板的简体中文语言包（lmo 33 条）。"
+      },
+      "repo": "wuyuzaddd/combinewrt-packages",
+      "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "subdir": "."
+    },
+    {
+      "name": "luci-i18n-netspeedtest-zh-cn",
+      "source": "extension",
+      "pin": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "license": "GPL-3.0-only",
+      "publicAllowed": true,
+      "strategy": "binary",
+      "targets": [
+        "x86/64"
+      ],
+      "patches": [],
+      "binary": {
+        "url": "https://github.com/wuyuzaddd/combinewrt-packages/releases/download/i18n-zh-cn-2026-11-29/luci-i18n-zh-cn-2026-11-29.tar.gz",
+        "sha256": "aca1d945a5ecd4abb7f9b3d840172165f954030ce1de3c630b125bfc103a4240",
+        "apkPrefix": "luci-i18n-netspeedtest-zh-cn",
+        "version": "5.2.1-r4",
+        "arch": "noarch",
+        "depends": [
+          "libc",
+          "luci-app-netspeedtest"
+        ],
+        "description": "Simplified Chinese translations for luci-app-netspeedtest",
+        "sourceRepo": "wuyuzaddd/combinewrt-packages",
+        "sourceCommit": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+        "sourcePath": "."
+      },
+      "i18n": {
+        "status": "curated",
+        "title": "网速测试 简体中文",
+        "description": "netspeedtest 面板的简体中文语言包（lmo 50 条）。"
+      },
+      "repo": "wuyuzaddd/combinewrt-packages",
+      "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "subdir": "."
+    },
+    {
+      "name": "luci-i18n-nginx-manager-zh-cn",
+      "source": "extension",
+      "pin": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "license": "GPL-2.0-only",
+      "publicAllowed": true,
+      "strategy": "binary",
+      "targets": [
+        "x86/64"
+      ],
+      "patches": [],
+      "binary": {
+        "url": "https://github.com/wuyuzaddd/combinewrt-packages/releases/download/i18n-zh-cn-2026-11-29/luci-i18n-zh-cn-2026-11-29.tar.gz",
+        "sha256": "aca1d945a5ecd4abb7f9b3d840172165f954030ce1de3c630b125bfc103a4240",
+        "apkPrefix": "luci-i18n-nginx-manager-zh-cn",
+        "version": "27.150.62553~79d9f36",
+        "arch": "noarch",
+        "depends": [
+          "libc",
+          "luci-app-nginx-manager"
+        ],
+        "description": "Simplified Chinese translations for luci-app-nginx-manager",
+        "sourceRepo": "wuyuzaddd/combinewrt-packages",
+        "sourceCommit": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+        "sourcePath": "."
+      },
+      "i18n": {
+        "status": "curated",
+        "title": "nginx-manager 简体中文",
+        "description": "nginx-manager 面板的简体中文语言包（lmo 9 条）。"
+      },
+      "repo": "wuyuzaddd/combinewrt-packages",
+      "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "subdir": "."
     }
   ]
 }
