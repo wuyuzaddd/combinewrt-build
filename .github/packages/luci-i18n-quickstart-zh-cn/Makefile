@@ -6,6 +6,7 @@ include $(TOPDIR)/rules.mk
 LUCI_TITLE:=Simplified Chinese translation for luci-app-quickstart
 LUCI_DEPENDS:=+luci-base
 LUCI_PKGARCH:=all
+LUCI_BASENAME:=quickstart
 
 PKG_NAME:=luci-app-quickstart
 PKG_VERSION:=0.17.1_rc20261028

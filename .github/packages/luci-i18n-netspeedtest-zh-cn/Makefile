@@ -6,6 +6,7 @@ include $(TOPDIR)/rules.mk
 LUCI_TITLE:=Simplified Chinese translation for luci-app-netspeedtest
 LUCI_DEPENDS:=+luci-base
 LUCI_PKGARCH:=all
+LUCI_BASENAME:=netspeedtest
 
 PKG_NAME:=luci-app-netspeedtest
 PKG_VERSION:=5.2.1
