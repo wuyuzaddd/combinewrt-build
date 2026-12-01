@@ -64,6 +64,12 @@ function options(name) {
 const manifestPath = option("manifest");
 const officialIndexes = options("official-index");
 const apkTool = option("apk-tool");
+const allow = new Set(
+  (option("allow", "") || "")
+    .split(",")
+    .map((name) => name.trim())
+    .filter(Boolean),
+);
 
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 const entries = Array.isArray(manifest.entries) ? manifest.entries : [];
@@ -74,7 +80,7 @@ const official = new Set();
 for (const file of officialIndexes) {
   for (const name of dumpNames(apkTool, file, "official")) official.add(name);
 }
-const collisions = [...ours].filter((name) => official.has(name)).sort();
+const collisions = [...ours].filter((name) => official.has(name) && !allow.has(name)).sort();
 
 console.log(`official indexes: ${officialIndexes.length} files, ${official.size} packages`);
 console.log(`this feed:      ${ours.size} packages`);
@@ -82,4 +88,5 @@ if (collisions.length > 0) {
   console.error(`collision: ${collisions.join(", ")} also exist in the official index of ${manifest.baseVersion ?? "?"}`);
   process.exit(1);
 }
+if (allow.size > 0) console.log(`allowed official collisions: ${[...allow].join(", ")}`);
 console.log("overlap with the official index: none");

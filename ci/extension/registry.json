@@ -125,7 +125,8 @@
       ],
       "patches": [],
       "recipe": "github:JaneCCP/luci-app-adguardhome@2f17f5394c351f4bf7784baa26b10b56cc89dffe/.",
-      "recipeHash": "e392114b2ae47be028bccbc335acc4355974210cb0923c26d167bec650677508"
+      "recipeHash": "e392114b2ae47be028bccbc335acc4355974210cb0923c26d167bec650677508",
+      "allowOfficialCollision": true
     },
     {
       "name": "luci-theme-argon",
