@@ -8,6 +8,14 @@ PKGARCH:=all
 
 include $(INCLUDE_DIR)/package.mk
 
+# No upstream source: the reviewed lmo ships in ./files.
+define Build/Prepare
+	mkdir -p $(PKG_BUILD_DIR)
+endef
+
+define Build/Compile
+endef
+
 define Package/$(PKG_NAME)
   SECTION:=luci
   CATEGORY:=LuCI
