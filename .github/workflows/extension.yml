@@ -275,6 +275,7 @@ jobs:
         env:
           EXT_SUBDIR: ${{ matrix.subdir }}
           EXT_LICENSE: ${{ matrix.license }}
+          EXT_VERSION_OVERRIDE: ${{ matrix.versionOverride }}
         run: |
           set -euo pipefail
           if [ "${{ matrix.strategy }}" = "binary" ]; then

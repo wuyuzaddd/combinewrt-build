@@ -33,6 +33,17 @@ if grep -qE '^PKG_RELEASE:=$' "$makefile"; then
   sed -i -E 's/^PKG_RELEASE:=$/PKG_RELEASE:=1/' "$makefile"
 fi
 
+# A curated package may need to win over a higher-numbered official feed copy.
+# Keep the upstream version in the registry manifest, but publish the local
+# package with the override so apk selects it inside the image.
+if [ -n "${EXT_VERSION_OVERRIDE:-}" ]; then
+  echo "applying version override: $EXT_VERSION_OVERRIDE"
+  sed -i -E "s|^PKG_VERSION:=.*|PKG_VERSION:=$EXT_VERSION_OVERRIDE|" "$makefile"
+  if grep -qE '^PKG_RELEASE:=' "$makefile"; then
+    sed -i -E 's|^PKG_RELEASE:=.*|PKG_RELEASE:=1|' "$makefile"
+  fi
+fi
+
 echo "building $package:"
 grep -E '^(PKG_VERSION|PKG_RELEASE):=' "$makefile"
 

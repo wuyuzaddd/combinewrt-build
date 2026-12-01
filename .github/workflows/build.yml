@@ -398,6 +398,31 @@ jobs:
           fi
           echo "installability preflight passed for $(jq -r '.composition.preflight.packages | length' ../plan.json) packages"
 
+      - name: Stage JaneCCP AdGuardHome binary
+        # JaneCCP's luci-app-adguardhome expects the upstream binary at
+        # /usr/bin/AdGuardHome/AdGuardHome. The official adguardhome package is
+        # deliberately not installed (and would occupy that path as a file), so
+        # the firmware build stages the pinned release binary in the FILES
+        # overlay whenever the plan selects the JaneCCP panel.
+        run: |
+          set -euo pipefail
+          source .github/scripts/fail.sh
+          cd ib
+          if ! jq -e '.packages | index("luci-app-adguardhome")' ../plan.json >/dev/null 2>&1; then
+            echo "luci-app-adguardhome not selected; skip AdGuardHome binary overlay"
+            exit 0
+          fi
+          AGH_VERSION=v0.107.80
+          AGH_URL="https://github.com/AdguardTeam/AdGuardHome/releases/download/${AGH_VERSION}/AdGuardHome_linux_amd64.tar.gz"
+          AGH_SHA=28593bc761d71469abdbc6f39ca42cbed763ec92b63082c729177b037ed51d18
+          curl -fL --retry 3 --retry-delay 5 -o /tmp/agh.tar.gz "$AGH_URL"
+          echo "$AGH_SHA  /tmp/agh.tar.gz" | sha256sum -c -
+          rm -rf /tmp/agh
+          mkdir -p /tmp/agh
+          tar -xzf /tmp/agh.tar.gz -C /tmp/agh
+          install -D -m 0755 /tmp/agh/AdGuardHome/AdGuardHome files/usr/bin/AdGuardHome/AdGuardHome
+          ls -l files/usr/bin/AdGuardHome/AdGuardHome
+
       - name: Build image
         run: |
           set -euo pipefail

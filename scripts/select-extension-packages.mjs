@@ -213,6 +213,9 @@ const matrix = {
     // prebuilt bundle; every other selected entry goes through the SDK build.
     strategy: entry.binary ? "binary" : "rebuild",
     license: entry.license,
+    // Optional local version override (e.g. a curated package that must win
+    // over a higher-numbered official feed copy). Passed to the build script.
+    versionOverride: entry.versionOverride,
   })),
 };
 if (output) {
