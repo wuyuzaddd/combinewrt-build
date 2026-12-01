@@ -630,26 +630,11 @@
       "pin": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
       "license": "GPL-2.0-only",
       "publicAllowed": true,
-      "strategy": "binary",
+      "strategy": "rebuild",
       "targets": [
         "x86/64"
       ],
       "patches": [],
-      "binary": {
-        "url": "https://github.com/wuyuzaddd/combinewrt-packages/releases/download/i18n-zh-cn-2026-11-29-r2/luci-i18n-zh-cn-2026-11-29-r2.tar.gz",
-        "sha256": "1e2a3acf86eb9011ea8a4af02058cda514ccefb0328de1f5a6cf6b579999764f",
-        "apkPrefix": "luci-i18n-quickstart-zh-cn",
-        "version": "0.17.1_rc20261028-r7",
-        "arch": "noarch",
-        "depends": [
-          "libc",
-          "luci-app-quickstart"
-        ],
-        "description": "Simplified Chinese translations for luci-app-quickstart",
-        "sourceRepo": "wuyuzaddd/combinewrt-packages",
-        "sourceCommit": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
-        "sourcePath": "."
-      },
       "i18n": {
         "status": "curated",
         "title": "快速设置 简体中文",
@@ -657,7 +642,9 @@
       },
       "repo": "wuyuzaddd/combinewrt-packages",
       "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
-      "subdir": "."
+      "subdir": ".",
+      "recipe": "local:luci-i18n-quickstart-zh-cn",
+      "recipeHash": "85a70665c80280eb012487748774b3ebf0fbc42114683284cd77fa41d8f0c91c"
     },
     {
       "name": "luci-i18n-alpha-config-zh-cn",
@@ -693,32 +680,18 @@
       "repo": "wuyuzaddd/combinewrt-packages",
       "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
       "subdir": "."
-    },{
+    },
+    {
       "name": "luci-i18n-netspeedtest-zh-cn",
       "source": "extension",
       "pin": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
       "license": "GPL-3.0-only",
       "publicAllowed": true,
-      "strategy": "binary",
+      "strategy": "rebuild",
       "targets": [
         "x86/64"
       ],
       "patches": [],
-      "binary": {
-        "url": "https://github.com/wuyuzaddd/combinewrt-packages/releases/download/i18n-zh-cn-2026-11-29-r2/luci-i18n-zh-cn-2026-11-29-r2.tar.gz",
-        "sha256": "1e2a3acf86eb9011ea8a4af02058cda514ccefb0328de1f5a6cf6b579999764f",
-        "apkPrefix": "luci-i18n-netspeedtest-zh-cn",
-        "version": "5.2.1-r4",
-        "arch": "noarch",
-        "depends": [
-          "libc",
-          "luci-app-netspeedtest"
-        ],
-        "description": "Simplified Chinese translations for luci-app-netspeedtest",
-        "sourceRepo": "wuyuzaddd/combinewrt-packages",
-        "sourceCommit": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
-        "sourcePath": "."
-      },
       "i18n": {
         "status": "curated",
         "title": "网速测试 简体中文",
@@ -726,6 +699,9 @@
       },
       "repo": "wuyuzaddd/combinewrt-packages",
       "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
-      "subdir": "."
-    }]
+      "subdir": ".",
+      "recipe": "local:luci-i18n-netspeedtest-zh-cn",
+      "recipeHash": "4ee85c8cf71b0e16304886d50363caf640b6073c1a8839bd0dec307ec0d6bc2b"
+    }
+  ]
 }

@@ -14,3 +14,5 @@ linkease-app-entry
 fastnet
 mosdns-sbwml
 luci-app-mosdns
+luci-i18n-quickstart-zh-cn
+luci-i18n-netspeedtest-zh-cn

@@ -1,0 +1,23 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-quickstart\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "NetworkGuide"
+msgstr "网络向导"
+
+msgid "QuickStart"
+msgstr "首页"
+
+msgid "RAID"
+msgstr "磁盘阵列"
+
+msgid "NetworkPort"
+msgstr "网口配置"
+
+msgid "quickstart_vue_lang"
+msgstr "zh-cn"
