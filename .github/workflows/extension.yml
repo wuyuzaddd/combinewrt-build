@@ -421,7 +421,8 @@ jobs:
           node scripts/check-official-overlap.mjs \
             --manifest build/manifest.json \
             "${official_args[@]}" \
-            --apk-tool "$RUNNER_TEMP/apkstatic/sbin/apk.static"
+            --apk-tool "$RUNNER_TEMP/apkstatic/sbin/apk.static" \
+            --allow "$(jq -r '[.packages[] | select(.allowOfficialCollision == true) | .name] | join(",")' ci/extension/registry.json)"
 
       - name: Bundle dependency test
         run: |
