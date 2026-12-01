@@ -1,0 +1,52 @@
+name: extension-auto
+# Adopt upstream extension refs, then rebuild and publish the signed feed.
+# Manual rollback: revert the auto-bump commit (or pin a ref) and re-run extension.
+
+on:
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: extension-auto
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Bump extension refs to upstream HEAD
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/bump-extension-refs.mjs
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- ci/extension/registry.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "no upstream extension changes"
+            exit 0
+          fi
+          git config user.name "combinewrt-auto"
+          git config user.email "auto@combinewrt.invalid"
+          git add ci/extension/registry.json
+          git commit -m "auto: adopt upstream extension refs"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Rebuild and publish (live)
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run extension.yml --ref main -f packages="" -f publish_mode=live
