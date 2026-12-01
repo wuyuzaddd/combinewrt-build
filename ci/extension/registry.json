@@ -461,19 +461,19 @@
     {
       "name": "fastnet",
       "source": "extension",
-      "repo": "kenzok8/small-package",
-      "ref": "2e644c070d1b6358925c70d38f59a4b747273eae",
-      "subdir": "fastnet",
-      "pin": "2e644c070d1b6358925c70d38f59a4b747273eae",
-      "license": "GPL-3.0-or-later",
+      "repo": "linkease/openwrt-app-actions",
+      "ref": "c1270be50be1e0ddda7572e882572664990e567c",
+      "subdir": "applications/fastnet",
+      "pin": "c1270be50be1e0ddda7572e882572664990e567c",
+      "license": "GPL-3.0-only",
       "publicAllowed": true,
       "strategy": "rebuild",
       "targets": [
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:kenzok8/small-package@2e644c070d1b6358925c70d38f59a4b747273eae/fastnet",
-      "recipeHash": "cd16fd3a656cbcb60668ab39b2b980046ea0cc2669cb2ceb5de0c465f1d22b48",
+      "recipe": "github:linkease/openwrt-app-actions@c1270be50be1e0ddda7572e882572664990e567c/applications/fastnet",
+      "recipeHash": "2e4f0d2ab3f0038e31fce51717556b84fdecd60fcb32ced376df6fcc1f306ee3",
       "i18n": {
         "status": "curated",
         "title": "FastNet 网络测速",
