@@ -1,0 +1,12 @@
+
+config ram_release 'schedule'
+	option enabled '1'
+	option time '03:00'
+	list days 'mon'
+	list days 'tue'
+	list days 'wed'
+	list days 'thu'
+	list days 'fri'
+	list days 'sat'
+	list days 'sun'
+
