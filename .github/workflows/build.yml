@@ -398,31 +398,6 @@ jobs:
           fi
           echo "installability preflight passed for $(jq -r '.composition.preflight.packages | length' ../plan.json) packages"
 
-      - name: Stage JaneCCP AdGuardHome binary
-        # JaneCCP's luci-app-adguardhome expects the upstream binary at
-        # /usr/bin/AdGuardHome/AdGuardHome. The official adguardhome package is
-        # deliberately not installed (and would occupy that path as a file), so
-        # the firmware build stages the pinned release binary in the FILES
-        # overlay whenever the plan selects the JaneCCP panel.
-        run: |
-          set -euo pipefail
-          source .github/scripts/fail.sh
-          cd ib
-          if ! jq -e '.packages | index("luci-app-adguardhome")' ../plan.json >/dev/null 2>&1; then
-            echo "luci-app-adguardhome not selected; skip AdGuardHome binary overlay"
-            exit 0
-          fi
-          AGH_VERSION=v0.107.80
-          AGH_URL="https://github.com/AdguardTeam/AdGuardHome/releases/download/${AGH_VERSION}/AdGuardHome_linux_amd64.tar.gz"
-          AGH_SHA=28593bc761d71469abdbc6f39ca42cbed763ec92b63082c729177b037ed51d18
-          curl -fL --retry 3 --retry-delay 5 -o /tmp/agh.tar.gz "$AGH_URL"
-          echo "$AGH_SHA  /tmp/agh.tar.gz" | sha256sum -c -
-          rm -rf /tmp/agh
-          mkdir -p /tmp/agh
-          tar -xzf /tmp/agh.tar.gz -C /tmp/agh
-          install -D -m 0755 /tmp/agh/AdGuardHome/AdGuardHome files/usr/bin/AdGuardHome/AdGuardHome
-          ls -l files/usr/bin/AdGuardHome/AdGuardHome
-
       - name: Build image
         run: |
           set -euo pipefail
@@ -526,6 +501,90 @@ jobs:
             fi
             echo "verified package: $pkg"
           done < /tmp/combinewrt-top-level.txt
+
+      - name: Replace official AdGuardHome with JaneCCP
+        # The official feed owns the package name and has a much higher version,
+        # so ImageBuilder installs it first. Replace it inside the generated
+        # rootfs instead of renaming the curated package: the image keeps the
+        # real JaneCCP version (1.19-r1) and the official adguardhome binary is
+        # removed, with the pinned upstream binary staged at the path JaneCCP
+        # expects.
+        run: |
+          set -euo pipefail
+          source .github/scripts/fail.sh
+          cd ib
+          if ! jq -e '.packages | index("luci-app-adguardhome")' ../plan.json >/dev/null 2>&1; then
+            echo "luci-app-adguardhome not selected; skip replacement"
+            exit 0
+          fi
+          IMAGE_TYPE=$(jq -r .imageType ../plan.json)
+          if [ "$IMAGE_TYPE" != "ext4-efi" ]; then
+            fail build-image "" "" "" "JaneCCP AdGuardHome replacement requires ext4-efi, got $IMAGE_TYPE"
+          fi
+          ARTIFACT="${BUILD_ARTIFACT}"
+          IMG=$(find bin/targets -type f -name "$ARTIFACT" | head -1)
+          if [ -z "$IMG" ]; then
+            fail package-artifact "" "" "" "expected artifact $ARTIFACT was not produced"
+          fi
+          ROOT=$(mktemp -d)
+          RAW=$(mktemp --suffix=.img)
+          LOOP=""
+          cleanup() {
+            set +e
+            if mountpoint -q "$ROOT"; then sudo umount "$ROOT"; fi
+            if [ -n "$LOOP" ]; then sudo losetup -d "$LOOP"; fi
+            rm -rf "$ROOT" "$RAW"
+          }
+          trap cleanup EXIT
+          gzip -dc "$IMG" > "$RAW"
+          LOOP=$(sudo losetup -Pf --show "$RAW")
+          MOUNTED=""
+          for part in "$LOOP"p*; do
+            if sudo mount "$part" "$ROOT" 2>/dev/null; then
+              if [ -f "$ROOT/lib/apk/db/installed" ]; then MOUNTED="$part"; break; fi
+              sudo umount "$ROOT"
+            fi
+          done
+          if [ -z "$MOUNTED" ]; then
+            fail build-image "" "" "" "no apk rootfs partition found in $ARTIFACT"
+          fi
+          APK=staging_dir/host/bin/apk
+          FEED_TARGET=$(jq -r '.composition.feedSet.feedTarget' ../plan.json)
+          LOCAL_REPO="$PWD/packages/$FEED_TARGET/packages.adb"
+          if [ ! -f "$LOCAL_REPO" ]; then
+            fail build-image "" "" "" "local extension index missing: $LOCAL_REPO"
+          fi
+          sudo "$APK" --root "$ROOT" --arch "$FEED_TARGET" --allow-untrusted --no-scripts \
+            del luci-app-adguardhome adguardhome 2>/dev/null || true
+          sudo "$APK" --root "$ROOT" --arch "$FEED_TARGET" --allow-untrusted --no-scripts \
+            --repositories-file /dev/null --repository "file://$LOCAL_REPO" \
+            add luci-app-adguardhome
+          AGH_VERSION=v0.107.80
+          AGH_URL="https://github.com/AdguardTeam/AdGuardHome/releases/download/${AGH_VERSION}/AdGuardHome_linux_amd64.tar.gz"
+          AGH_SHA=28593bc761d71469abdbc6f39ca42cbed763ec92b63082c729177b037ed51d18
+          curl -fL --retry 3 --retry-delay 5 -o /tmp/agh.tar.gz "$AGH_URL"
+          echo "$AGH_SHA  /tmp/agh.tar.gz" | sha256sum -c -
+          rm -rf /tmp/agh && mkdir -p /tmp/agh
+          tar -xzf /tmp/agh.tar.gz -C /tmp/agh
+          sudo install -D -m 0755 /tmp/agh/AdGuardHome/AdGuardHome "$ROOT/usr/bin/AdGuardHome/AdGuardHome"
+          VER=$(sudo "$APK" --root "$ROOT" --arch "$FEED_TARGET" info -v luci-app-adguardhome | head -n1)
+          echo "installed: $VER"
+          case "$VER" in
+            *"1.19-r1"*) ;;
+            *) fail build-image "" "" "" "unexpected luci-app-adguardhome version: $VER" ;;
+          esac
+          if sudo "$APK" --root "$ROOT" --arch "$FEED_TARGET" info -e adguardhome >/dev/null 2>&1; then
+            fail build-image "" "" "" "official adguardhome package is still installed"
+          fi
+          if [ ! -x "$ROOT/usr/bin/AdGuardHome/AdGuardHome" ]; then
+            fail build-image "" "" "" "AdGuardHome binary is missing from the image"
+          fi
+          sudo umount "$ROOT"
+          MOUNTED=""
+          sudo losetup -d "$LOOP"
+          LOOP=""
+          gzip -c "$RAW" > "$IMG"
+          echo "replaced official AdGuardHome with JaneCCP 1.19-r1"
 
       - name: Postprocess artifact
         if: env.POSTPROCESS_KIND != ''

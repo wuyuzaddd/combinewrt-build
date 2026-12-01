@@ -33,28 +33,6 @@ if grep -qE '^PKG_RELEASE:=$' "$makefile"; then
   sed -i -E 's/^PKG_RELEASE:=$/PKG_RELEASE:=1/' "$makefile"
 fi
 
-# A curated package can share a name with an official feed package whose
-# version is higher. Prefixing the upstream version (e.g. 1.19 -> 99.1.19)
-# makes apk select this build without changing the real source version stored
-# in the registry. The release is the workflow run number, so a source update
-# that keeps the upstream version still produces a newer apk for upgrades.
-if [ -n "${EXT_VERSION_PREFIX:-}" ]; then
-  upstream_version="$(sed -n 's/^PKG_VERSION:=//p' "$makefile" | head -n1)"
-  if [ -z "$upstream_version" ]; then
-    echo "cannot apply version prefix: PKG_VERSION missing" >&2
-    exit 1
-  fi
-  echo "applying version prefix: ${EXT_VERSION_PREFIX}${upstream_version}"
-  sed -i -E "s|^PKG_VERSION:=.*|PKG_VERSION:=${EXT_VERSION_PREFIX}${upstream_version}|" "$makefile"
-  if [ -n "${EXT_RELEASE:-}" ]; then
-    if grep -qE '^PKG_RELEASE:=' "$makefile"; then
-      sed -i -E "s|^PKG_RELEASE:=.*|PKG_RELEASE:=${EXT_RELEASE}|" "$makefile"
-    else
-      sed -i "/^PKG_VERSION:=/a PKG_RELEASE:=${EXT_RELEASE}" "$makefile"
-    fi
-  fi
-fi
-
 echo "building $package:"
 grep -E '^(PKG_VERSION|PKG_RELEASE):=' "$makefile"
 
