@@ -560,26 +560,11 @@
       "pin": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
       "license": "GPL-3.0-only",
       "publicAllowed": true,
-      "strategy": "binary",
+      "strategy": "rebuild",
       "targets": [
         "x86/64"
       ],
       "patches": [],
-      "binary": {
-        "url": "https://github.com/wuyuzaddd/combinewrt-packages/releases/download/i18n-zh-cn-2026-11-29-r2/luci-i18n-zh-cn-2026-11-29-r2.tar.gz",
-        "sha256": "1e2a3acf86eb9011ea8a4af02058cda514ccefb0328de1f5a6cf6b579999764f",
-        "apkPrefix": "luci-i18n-mosdns-zh-cn",
-        "version": "1.7.15-r1",
-        "arch": "noarch",
-        "depends": [
-          "libc",
-          "luci-app-mosdns"
-        ],
-        "description": "Simplified Chinese translations for luci-app-mosdns",
-        "sourceRepo": "wuyuzaddd/combinewrt-packages",
-        "sourceCommit": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
-        "sourcePath": "."
-      },
       "i18n": {
         "status": "curated",
         "title": "MOSDNS 简体中文",
@@ -587,7 +572,9 @@
       },
       "repo": "wuyuzaddd/combinewrt-packages",
       "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
-      "subdir": "."
+      "subdir": ".",
+      "recipe": "local:luci-i18n-mosdns-zh-cn",
+      "recipeHash": "6ea8d98f765e4eb322a1baf5e7ce26bc572b136ea02a99542f351f49303c75d1"
     },
     {
       "name": "luci-i18n-fwlive-zh-cn",
@@ -595,26 +582,11 @@
       "pin": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
       "license": "Apache-2.0",
       "publicAllowed": true,
-      "strategy": "binary",
+      "strategy": "rebuild",
       "targets": [
         "x86/64"
       ],
       "patches": [],
-      "binary": {
-        "url": "https://github.com/wuyuzaddd/combinewrt-packages/releases/download/i18n-zh-cn-2026-11-29-r2/luci-i18n-zh-cn-2026-11-29-r2.tar.gz",
-        "sha256": "1e2a3acf86eb9011ea8a4af02058cda514ccefb0328de1f5a6cf6b579999764f",
-        "apkPrefix": "luci-i18n-fwlive-zh-cn",
-        "version": "0.1.55-r74",
-        "arch": "noarch",
-        "depends": [
-          "libc",
-          "luci-app-fwlive"
-        ],
-        "description": "Simplified Chinese translations for luci-app-fwlive",
-        "sourceRepo": "wuyuzaddd/combinewrt-packages",
-        "sourceCommit": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
-        "sourcePath": "."
-      },
       "i18n": {
         "status": "curated",
         "title": "fwLive 简体中文",
@@ -622,7 +594,9 @@
       },
       "repo": "wuyuzaddd/combinewrt-packages",
       "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
-      "subdir": "."
+      "subdir": ".",
+      "recipe": "local:luci-i18n-fwlive-zh-cn",
+      "recipeHash": "1a2e421c0dd598fc26c101e8e86fe4dfb6d7042b27468421a9710470625f3352"
     },
     {
       "name": "luci-i18n-quickstart-zh-cn",
@@ -652,26 +626,11 @@
       "pin": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
       "license": "Apache-2.0",
       "publicAllowed": true,
-      "strategy": "binary",
+      "strategy": "rebuild",
       "targets": [
         "x86/64"
       ],
       "patches": [],
-      "binary": {
-        "url": "https://github.com/wuyuzaddd/combinewrt-packages/releases/download/i18n-zh-cn-2026-11-29-r2/luci-i18n-zh-cn-2026-11-29-r2.tar.gz",
-        "sha256": "1e2a3acf86eb9011ea8a4af02058cda514ccefb0328de1f5a6cf6b579999764f",
-        "apkPrefix": "luci-i18n-alpha-config-zh-cn",
-        "version": "27.289.47563-r1",
-        "arch": "noarch",
-        "depends": [
-          "libc",
-          "luci-app-alpha-config"
-        ],
-        "description": "Simplified Chinese translations for luci-app-alpha-config",
-        "sourceRepo": "wuyuzaddd/combinewrt-packages",
-        "sourceCommit": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
-        "sourcePath": "."
-      },
       "i18n": {
         "status": "curated",
         "title": "Alpha 配置简体中文",
@@ -679,7 +638,9 @@
       },
       "repo": "wuyuzaddd/combinewrt-packages",
       "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
-      "subdir": "."
+      "subdir": ".",
+      "recipe": "local:luci-i18n-alpha-config-zh-cn",
+      "recipeHash": "2f28e71d379f5d969b052f1501233b4650d845d62a8073be76553610131a50a0"
     },
     {
       "name": "luci-i18n-netspeedtest-zh-cn",
