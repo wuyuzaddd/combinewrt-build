@@ -349,6 +349,11 @@ jobs:
           if [ -z "$PACKAGES" ]; then
             fail preflight "" "" "" "installability preflight has no packages"
           fi
+          # Pin every extension package to the version in the manifest, so apk
+          # cannot pick a higher-numbered official feed copy with the same name.
+          if [ -f extension-selected.tsv ]; then
+            PACKAGES=$(printf '%s\n' $PACKAGES | "$GITHUB_WORKSPACE/scripts/pin-extension-packages.sh" extension-selected.tsv | paste -sd' ' -)
+          fi
           FEED_TARGET=$(jq -r '.composition.feedSet.feedTarget' ../plan.json)
           APK=staging_dir/host/bin/apk
           ROOT=$(mktemp -d)
@@ -443,6 +448,12 @@ jobs:
                 case " $PACKAGES " in *" $i18n "*) ;; *) PACKAGES="$PACKAGES $i18n" ;; esac
               fi
             done
+          fi
+          # Pin extension names to the exact versions downloaded above; this is
+          # what keeps luci-app-adguardhome on the JaneCCP build instead of the
+          # higher-numbered official LuCI package.
+          if [ -f extension-selected.tsv ]; then
+            PACKAGES=$(printf '%s\n' $PACKAGES | "$GITHUB_WORKSPACE/scripts/pin-extension-packages.sh" extension-selected.tsv | paste -sd' ' -)
           fi
           if [ "$PLAN_SCHEMA" = "2" ]; then
             # The variant decides the image targets, the root filesystem and the
