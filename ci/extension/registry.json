@@ -112,18 +112,20 @@
     },
     {
       "name": "luci-app-adguardhome",
-      "source": "dllkids",
-      "pin": "sha256:04a549ed7028b126218002b126cbc60eb3a4bdc3463f15425bce3ba6b91a04ba",
-      "license": "GPL-2.0-only",
+      "source": "extension",
+      "repo": "JaneCCP/luci-app-adguardhome",
+      "ref": "2f17f5394c351f4bf7784baa26b10b56cc89dffe",
+      "subdir": ".",
+      "pin": "2f17f5394c351f4bf7784baa26b10b56cc89dffe",
+      "license": "Apache-2.0",
       "publicAllowed": true,
-      "strategy": "prebuilt",
+      "strategy": "rebuild",
       "targets": [
         "x86/64"
       ],
-      "i18n": {
-        "status": "unreviewed",
-        "title": "AdGuard Home（dllkids 预编译）"
-      }
+      "patches": [],
+      "recipe": "github:JaneCCP/luci-app-adguardhome@2f17f5394c351f4bf7784baa26b10b56cc89dffe/.",
+      "recipeHash": "e392114b2ae47be028bccbc335acc4355974210cb0923c26d167bec650677508"
     },
     {
       "name": "luci-theme-argon",

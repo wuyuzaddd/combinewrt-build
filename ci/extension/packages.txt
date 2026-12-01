@@ -21,3 +21,4 @@ luci-i18n-fwlive-zh-cn
 luci-i18n-alpha-config-zh-cn
 luci-app-fastnet
 luci-lib-linkeaseauth
+luci-app-adguardhome
