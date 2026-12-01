@@ -425,6 +425,17 @@ jobs:
               fi
             done
           fi
+          # JaneCCP's panel depends on curl + luci-lua-runtime. The official
+          # LuCI app does not, so a minimal plan can otherwise lack them and
+          # the post-build replacement fails. Add them when the panel is
+          # selected; they are also harmless in richer plans.
+          case " $PACKAGES " in
+            *" luci-app-adguardhome "*)
+              for dep in curl luci-lua-runtime; do
+                case " $PACKAGES " in *" $dep "*) ;; *) PACKAGES="$PACKAGES $dep" ;; esac
+              done
+              ;;
+          esac
           if [ "$PLAN_SCHEMA" = "2" ]; then
             # The variant decides the image targets, the root filesystem and the
             # ext4 partition size; V1 builds keep the fixed disable list below.
