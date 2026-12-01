@@ -408,12 +408,18 @@ jobs:
           # Always install the self-built zh-cn translations when the extension
           # set contains them; they are separate packages, not app dependencies.
           if [ -f extension-selected.tsv ]; then
-            for i18n in \
-              luci-i18n-quickstart-zh-cn \
-              luci-i18n-netspeedtest-zh-cn \
-              luci-i18n-mosdns-zh-cn \
-              luci-i18n-fwlive-zh-cn \
-              luci-i18n-alpha-config-zh-cn; do
+            for pair in \
+              luci-app-quickstart:luci-i18n-quickstart-zh-cn \
+              luci-app-netspeedtest:luci-i18n-netspeedtest-zh-cn \
+              luci-app-mosdns:luci-i18n-mosdns-zh-cn \
+              luci-app-fwlive:luci-i18n-fwlive-zh-cn \
+              luci-app-alpha-config:luci-i18n-alpha-config-zh-cn; do
+              app="${pair%%:*}"
+              i18n="${pair##*:}"
+              # Only add the translation when its app is actually selected;
+              # otherwise a minimal plan pulls an i18n package whose app (and
+              # dependencies) are not part of the image.
+              case " $PACKAGES " in *" $app "*) ;; *) continue ;; esac
               if awk -F'\t' -v p="$i18n" '$1==p {found=1} END{exit !found}' extension-selected.tsv; then
                 case " $PACKAGES " in *" $i18n "*) ;; *) PACKAGES="$PACKAGES $i18n" ;; esac
               fi
