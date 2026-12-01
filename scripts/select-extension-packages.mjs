@@ -176,14 +176,14 @@ for (const name of requested) {
     recipeHash: entry.recipeHash ?? null,
     local: typeof entry.recipe === "string" && entry.recipe.startsWith(LOCAL_RECIPE_PREFIX),
     binary: entry.strategy === "binary",
-    versionOverride: entry.versionOverride ?? null,
+    versionPrefix: entry.versionPrefix ?? null,
     targets: entry.targets ?? [],
     kernelLines: entry.kernelLines ?? [],
   });
 }
 
 const lockLines = selected
-  .map((entry) => `${entry.name}@${entry.repo}@${entry.ref}@${entry.subdir}@${entry.versionOverride ?? ""}`)
+  .map((entry) => `${entry.name}@${entry.repo}@${entry.ref}@${entry.subdir}@${entry.versionPrefix ?? ""}`)
   .sort()
   .join("\n");
 // The frozen feed directory is named after the 40-hex prefix, so that is
@@ -214,9 +214,7 @@ const matrix = {
     // prebuilt bundle; every other selected entry goes through the SDK build.
     strategy: entry.binary ? "binary" : "rebuild",
     license: entry.license,
-    // Optional local version override (e.g. a curated package that must win
-    // over a higher-numbered official feed copy). Passed to the build script.
-    versionOverride: entry.versionOverride,
+    versionPrefix: entry.versionPrefix ?? null,
   })),
 };
 if (output) {

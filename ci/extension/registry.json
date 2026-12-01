@@ -128,7 +128,7 @@
       "recipeHash": "e392114b2ae47be028bccbc335acc4355974210cb0923c26d167bec650677508",
       "allowOfficialCollision": true,
       "preferred": true,
-      "versionOverride": "99.1.19"
+      "versionPrefix": "99."
     },
     {
       "name": "luci-theme-argon",
