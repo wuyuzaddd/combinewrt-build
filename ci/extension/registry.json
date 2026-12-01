@@ -663,6 +663,23 @@
       "subdir": ".",
       "recipe": "local:luci-i18n-netspeedtest-zh-cn",
       "recipeHash": "4ee85c8cf71b0e16304886d50363caf640b6073c1a8839bd0dec307ec0d6bc2b"
+    },
+    {
+      "name": "luci-app-fastnet",
+      "source": "extension",
+      "repo": "linkease/openwrt-app-actions",
+      "ref": "c1270be50be1e0ddda7572e882572664990e567c",
+      "subdir": "applications/luci-app-fastnet",
+      "pin": "c1270be50be1e0ddda7572e882572664990e567c",
+      "license": "Apache-2.0",
+      "publicAllowed": true,
+      "strategy": "rebuild",
+      "targets": [
+        "x86/64"
+      ],
+      "patches": [],
+      "recipe": "github:linkease/openwrt-app-actions@c1270be50be1e0ddda7572e882572664990e567c/applications/luci-app-fastnet",
+      "recipeHash": "317071257644cae65454879f81ff638c31471b7cea0ae702cb2268bddafb02b6"
     }
   ]
 }
