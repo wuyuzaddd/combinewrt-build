@@ -216,8 +216,11 @@ jobs:
             if [ -z "$FROZEN" ]; then
               fail download-packages "" "" "" "extension manifest has no frozenPath"
             fi
-            jq -r --argjson selected "$(jq -c '.packages' ../plan.json)" \
-              '.packages[] | select(.name as $name | $selected | index($name)) | [.name, .version, .sha256] | @tsv' \
+            # Download the whole frozen extension set: selected packages may
+            # depend on other extension packages (fastnet, quickstart,
+            # linkease-app-entry...), and ImageBuilder installs only from the
+            # local packages/ repository.
+            jq -r '.packages[] | [.name, .version, .sha256] | @tsv' \
               extension-live.json > extension-selected.tsv
             while IFS=$'\t' read -r name version sha; do
               [ -z "$name" ] && continue
