@@ -567,12 +567,13 @@ jobs:
           rm -rf /tmp/agh && mkdir -p /tmp/agh
           tar -xzf /tmp/agh.tar.gz -C /tmp/agh
           sudo install -D -m 0755 /tmp/agh/AdGuardHome/AdGuardHome "$ROOT/usr/bin/AdGuardHome/AdGuardHome"
-          VER=$(sudo "$APK" --root "$ROOT" --arch "$FEED_TARGET" info -v luci-app-adguardhome | head -n1)
-          echo "installed: $VER"
-          case "$VER" in
-            *"1.19-r1"*) ;;
-            *) fail build-image "" "" "" "unexpected luci-app-adguardhome version: $VER" ;;
-          esac
+          # apk info -v prints description/URL/size lines first, not a stable
+          # version header. Read the version from the installed database.
+          VER=$(sed -n '/^P:luci-app-adguardhome$/{n;s/^V://;p;q;}' "$ROOT/lib/apk/db/installed")
+          echo "installed: luci-app-adguardhome $VER"
+          if [ "$VER" != "1.19-r1" ]; then
+            fail build-image "" "" "" "unexpected luci-app-adguardhome version: $VER"
+          fi
           if sudo "$APK" --root "$ROOT" --arch "$FEED_TARGET" info -e adguardhome >/dev/null 2>&1; then
             fail build-image "" "" "" "official adguardhome package is still installed"
           fi
