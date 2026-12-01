@@ -554,16 +554,22 @@ jobs:
           if [ -z "$MOUNTED" ]; then
             fail build-image "" "" "" "no apk rootfs partition found in $ARTIFACT"
           fi
-          APK=staging_dir/host/bin/apk
+          APK="$PWD/staging_dir/host/bin/apk"
           FEED_TARGET=$(jq -r '.composition.feedSet.feedTarget' ../plan.json)
-          LOCAL_REPO="$PWD/packages/$FEED_TARGET/packages.adb"
-          if [ ! -f "$LOCAL_REPO" ]; then
-            fail build-image "" "" "" "local extension index missing: $LOCAL_REPO"
+          # The build only creates packages/<arch>/packages.adb when there are
+          # pinned third-party downloads. Build a tiny repository from the
+          # extension apk itself so this works for every plan shape.
+          AGH_APK=$(find packages -maxdepth 1 -type f -name 'luci-app-adguardhome-*.apk' | head -n1)
+          if [ -z "$AGH_APK" ]; then
+            fail build-image "" "" "" "luci-app-adguardhome extension apk not found in packages/"
           fi
+          AGH_REPO=$(mktemp -d)
+          cp "$AGH_APK" "$AGH_REPO/"
+          ( cd "$AGH_REPO" && "$APK" mkndx --allow-untrusted --output packages.adb ./*.apk >/dev/null )
           sudo "$APK" --root "$ROOT" --arch "$FEED_TARGET" --allow-untrusted --no-scripts \
             del luci-app-adguardhome adguardhome 2>/dev/null || true
           sudo "$APK" --root "$ROOT" --arch "$FEED_TARGET" --allow-untrusted --no-scripts \
-            --repositories-file /dev/null --repository "file://$LOCAL_REPO" \
+            --repositories-file /dev/null --repository "file://$AGH_REPO/packages.adb" \
             add luci-app-adguardhome
           AGH_VERSION=v0.107.80
           AGH_URL="https://github.com/AdguardTeam/AdGuardHome/releases/download/${AGH_VERSION}/AdGuardHome_linux_amd64.tar.gz"
