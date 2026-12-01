@@ -176,13 +176,14 @@ for (const name of requested) {
     recipeHash: entry.recipeHash ?? null,
     local: typeof entry.recipe === "string" && entry.recipe.startsWith(LOCAL_RECIPE_PREFIX),
     binary: entry.strategy === "binary",
+    versionOverride: entry.versionOverride ?? null,
     targets: entry.targets ?? [],
     kernelLines: entry.kernelLines ?? [],
   });
 }
 
 const lockLines = selected
-  .map((entry) => `${entry.name}@${entry.repo}@${entry.ref}@${entry.subdir}`)
+  .map((entry) => `${entry.name}@${entry.repo}@${entry.ref}@${entry.subdir}@${entry.versionOverride ?? ""}`)
   .sort()
   .join("\n");
 // The frozen feed directory is named after the 40-hex prefix, so that is
