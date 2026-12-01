@@ -439,24 +439,19 @@
     {
       "name": "linkease-app-entry",
       "source": "extension",
-      "repo": "kenzok8/small-package",
-      "ref": "2e644c070d1b6358925c70d38f59a4b747273eae",
-      "subdir": "linkease-app-entry",
-      "pin": "2e644c070d1b6358925c70d38f59a4b747273eae",
-      "license": "GPL-3.0-or-later",
+      "repo": "istoreos/istoreos-app-hub",
+      "ref": "bdec3c9e76b0b09879744d3262a5b5de98141e12",
+      "subdir": "apps/linkeasefull/linkease-app-entry",
+      "pin": "bdec3c9e76b0b09879744d3262a5b5de98141e12",
+      "license": "Apache-2.0",
       "publicAllowed": true,
       "strategy": "rebuild",
       "targets": [
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:kenzok8/small-package@2e644c070d1b6358925c70d38f59a4b747273eae/linkease-app-entry",
-      "recipeHash": "e40ff8b51160ad79ffc089f16a16ee68e46b3203bb4d9340c101303d87dbc238",
-      "i18n": {
-        "status": "curated",
-        "title": "LinkEase 应用入口",
-        "description": "dllkids 源只提供源码、feed 中没有编译好的 apk；本扩展从 kenzok8/small-package@2e644c0 构建（上游 3.0.23 二进制运行时，GPL-3.0），提供 linkease-app-entry 虚拟入口，供 fastnet 等 LuCI 应用依赖。"
-      }
+      "recipe": "github:istoreos/istoreos-app-hub@bdec3c9e76b0b09879744d3262a5b5de98141e12/apps/linkeasefull/linkease-app-entry",
+      "recipeHash": "319648bf89becbd36f5bbe3111d9a2c5417a48c8e808fb8851cf654a5de00bd0"
     },
     {
       "name": "fastnet",
@@ -680,6 +675,23 @@
       "patches": [],
       "recipe": "github:linkease/openwrt-app-actions@c1270be50be1e0ddda7572e882572664990e567c/applications/luci-app-fastnet",
       "recipeHash": "317071257644cae65454879f81ff638c31471b7cea0ae702cb2268bddafb02b6"
+    },
+    {
+      "name": "luci-lib-linkeaseauth",
+      "source": "extension",
+      "repo": "istoreos/istoreos-app-hub",
+      "ref": "bdec3c9e76b0b09879744d3262a5b5de98141e12",
+      "subdir": "apps/linkeasefull/luci-lib-linkeaseauth",
+      "pin": "bdec3c9e76b0b09879744d3262a5b5de98141e12",
+      "license": "Apache-2.0",
+      "publicAllowed": true,
+      "strategy": "rebuild",
+      "targets": [
+        "x86/64"
+      ],
+      "patches": [],
+      "recipe": "github:istoreos/istoreos-app-hub@bdec3c9e76b0b09879744d3262a5b5de98141e12/apps/linkeasefull/luci-lib-linkeaseauth",
+      "recipeHash": "a719ed6eeb27384104bbff00c89d07c474416ca4f239f5b8857df1fad40f7597"
     }
   ]
 }
