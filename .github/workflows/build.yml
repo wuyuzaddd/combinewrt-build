@@ -658,18 +658,22 @@ jobs:
           # The build only creates packages/<arch>/packages.adb when there are
           # pinned third-party downloads. Build a tiny repository from the
           # extension apk itself so this works for every plan shape.
-          AGH_APK=$(find packages -maxdepth 1 -type f -name 'luci-app-adguardhome-*.apk' | head -n1)
-          if [ -z "$AGH_APK" ]; then
-            fail build-image "" "" "" "luci-app-adguardhome extension apk not found in packages/"
+          AGH_APKS=$(find packages -maxdepth 1 -type f \( -name 'luci-app-adguardhome-*.apk' -o -name 'luci-i18n-adguardhome-zh-cn-*.apk' \))
+          if [ -z "$AGH_APKS" ]; then
+            fail build-image "" "" "" "JaneCCP adguardhome apks not found in packages/"
           fi
           AGH_REPO=$(mktemp -d)
-          cp "$AGH_APK" "$AGH_REPO/"
+          cp $AGH_APKS "$AGH_REPO/"
           ( cd "$AGH_REPO" && "$APK" mkndx --allow-untrusted --output packages.adb ./*.apk >/dev/null )
+          # The translation package depends on luci-app-adguardhome, so apk
+          # refuses to remove the official app while it is installed. Remove
+          # the translation together with the official packages, then install
+          # both the JaneCCP app and its translation from the tiny repo.
           sudo "$APK" --root "$ROOT" --arch "$FEED_TARGET" --allow-untrusted --no-scripts \
-            del luci-app-adguardhome adguardhome 2>/dev/null || true
+            del luci-i18n-adguardhome-zh-cn luci-app-adguardhome adguardhome 2>/dev/null || true
           sudo "$APK" --root "$ROOT" --arch "$FEED_TARGET" --allow-untrusted --no-scripts \
             --repositories-file /dev/null --repository "file://$AGH_REPO/packages.adb" \
-            add luci-app-adguardhome
+            add luci-app-adguardhome luci-i18n-adguardhome-zh-cn
           AGH_VERSION=v0.107.80
           AGH_URL="https://github.com/AdguardTeam/AdGuardHome/releases/download/${AGH_VERSION}/AdGuardHome_linux_amd64.tar.gz"
           AGH_SHA=28593bc761d71469abdbc6f39ca42cbed763ec92b63082c729177b037ed51d18
