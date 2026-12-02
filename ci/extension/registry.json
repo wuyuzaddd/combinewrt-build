@@ -696,6 +696,28 @@
       "patches": [],
       "recipe": "github:istoreos/istoreos-app-hub@bdec3c9e76b0b09879744d3262a5b5de98141e12/apps/linkeasefull/luci-lib-linkeaseauth",
       "recipeHash": "a719ed6eeb27384104bbff00c89d07c474416ca4f239f5b8857df1fad40f7597"
+    },
+    {
+      "name": "luci-i18n-adguardhome-zh-cn",
+      "source": "extension",
+      "pin": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "license": "Apache-2.0",
+      "publicAllowed": true,
+      "strategy": "rebuild",
+      "targets": [
+        "x86/64"
+      ],
+      "patches": [],
+      "i18n": {
+        "status": "curated",
+        "title": "AdGuard Home 简体中文",
+        "description": "JaneCCP AdGuard Home 面板简体中文语言包（v1.19.1）"
+      },
+      "repo": "wuyuzaddd/combinewrt-packages",
+      "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "subdir": ".",
+      "recipe": "local:luci-i18n-adguardhome-zh-cn",
+      "recipeHash": "b4258b40b51c0af5d80e56e1faa79134db92b48d11c2869a54345d8985d42cd5"
     }
   ]
 }

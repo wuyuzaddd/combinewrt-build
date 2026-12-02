@@ -413,7 +413,8 @@ jobs:
               luci-app-netspeedtest:luci-i18n-netspeedtest-zh-cn \
               luci-app-mosdns:luci-i18n-mosdns-zh-cn \
               luci-app-fwlive:luci-i18n-fwlive-zh-cn \
-              luci-app-alpha-config:luci-i18n-alpha-config-zh-cn; do
+              luci-app-alpha-config:luci-i18n-alpha-config-zh-cn \
+              luci-app-adguardhome:luci-i18n-adguardhome-zh-cn; do
               app="${pair%%:*}"
               i18n="${pair##*:}"
               # Only add the translation when its app is actually selected;
@@ -423,6 +424,28 @@ jobs:
               if awk -F'\t' -v p="$i18n" '$1==p {found=1} END{exit !found}' extension-selected.tsv; then
                 case " $PACKAGES " in *" $i18n "*) ;; *) PACKAGES="$PACKAGES $i18n" ;; esac
               fi
+            done
+            # Official LuCI translation packages are not part of the extension
+            # manifest; add them whenever their app is selected.
+            for pair in \
+              luci-app-argon-config:luci-i18n-argon-config-zh-cn \
+              luci-app-arpbind:luci-i18n-arpbind-zh-cn \
+              luci-app-diskman:luci-i18n-diskman-zh-cn \
+              luci-app-dufs:luci-i18n-dufs-zh-cn \
+              luci-app-firewall:luci-i18n-firewall-zh-cn \
+              luci-app-ksmbd:luci-i18n-ksmbd-zh-cn \
+              luci-app-minidlna:luci-i18n-minidlna-zh-cn \
+              luci-app-netdata:luci-i18n-netdata-zh-cn \
+              luci-app-nlbwmon:luci-i18n-nlbwmon-zh-cn \
+              luci-app-package-manager:luci-i18n-package-manager-zh-cn \
+              luci-app-samba4:luci-i18n-samba4-zh-cn \
+              luci-app-smartdns:luci-i18n-smartdns-zh-cn \
+              luci-app-statistics:luci-i18n-statistics-zh-cn \
+              luci-app-vlmcsd:luci-i18n-vlmcsd-zh-cn; do
+              app="${pair%%:*}"
+              i18n="${pair##*:}"
+              case " $PACKAGES " in *" $app "*) ;; *) continue ;; esac
+              case " $PACKAGES " in *" $i18n "*) ;; *) PACKAGES="$PACKAGES $i18n" ;; esac
             done
           fi
           # JaneCCP's panel depends on curl + luci-lua-runtime. The official
