@@ -108,3 +108,6 @@ msgstr "保存"
 
 msgid "Apply"
 msgstr "应用"
+
+msgid "Show live system stats (CPU, RAM, network, uptime) in the header. Disable to reduce resource usage on low-end devices."
+msgstr "在顶部状态栏显示实时系统状态（CPU、内存、网络、运行时间）。关闭可降低低配设备的资源占用。"
