@@ -600,6 +600,11 @@ jobs:
               echo "created empty /etc/config/alpha"
             fi
           fi
+          GLASS_LMO="$GITHUB_WORKSPACE/.github/packages/luci-i18n-glass-zh-cn/files/glass.zh-cn.lmo"
+          if [ -f "$GLASS_LMO" ] && sudo "$APK" --root "$ROOT" --arch "$FEED_TARGET" info -e luci-theme-glass >/dev/null 2>&1; then
+            sudo install -D -m 0644 "$GLASS_LMO" "$ROOT/usr/lib/lua/luci/i18n/glass.zh-cn.lmo"
+            echo "installed full glass zh-cn translation"
+          fi
           sudo umount "$ROOT"
           MOUNTED=""
           sudo losetup -d "$LOOP"
