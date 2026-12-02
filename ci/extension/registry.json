@@ -718,6 +718,28 @@
       "subdir": ".",
       "recipe": "local:luci-i18n-adguardhome-zh-cn",
       "recipeHash": "b4258b40b51c0af5d80e56e1faa79134db92b48d11c2869a54345d8985d42cd5"
+    },
+    {
+      "name": "luci-i18n-fastnet-zh-cn",
+      "source": "extension",
+      "pin": "c1270be50be1e0ddda7572e882572664990e567c",
+      "license": "Apache-2.0",
+      "publicAllowed": true,
+      "strategy": "rebuild",
+      "targets": [
+        "x86/64"
+      ],
+      "patches": [],
+      "i18n": {
+        "status": "curated",
+        "title": "FastNet 简体中文",
+        "description": "FastNet 面板简体中文语言包（上游 po）"
+      },
+      "repo": "linkease/openwrt-app-actions",
+      "ref": "c1270be50be1e0ddda7572e882572664990e567c",
+      "subdir": ".",
+      "recipe": "local:luci-i18n-fastnet-zh-cn",
+      "recipeHash": "e7c9f73233606c77de1dfb160054b25d35f20f8f8679831cf947445fdb04afb2"
     }
   ]
 }
