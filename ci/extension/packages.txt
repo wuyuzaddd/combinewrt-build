@@ -24,3 +24,5 @@ luci-lib-linkeaseauth
 luci-app-adguardhome
 luci-i18n-adguardhome-zh-cn
 luci-i18n-fastnet-zh-cn
+luci-app-cloudflarespeedtest
+luci-i18n-cloudflarespeedtest-zh-cn

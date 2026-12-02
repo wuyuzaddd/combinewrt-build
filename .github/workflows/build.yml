@@ -415,7 +415,8 @@ jobs:
               luci-app-fwlive:luci-i18n-fwlive-zh-cn \
               luci-app-alpha-config:luci-i18n-alpha-config-zh-cn \
               luci-app-adguardhome:luci-i18n-adguardhome-zh-cn \
-              luci-app-fastnet:luci-i18n-fastnet-zh-cn; do
+              luci-app-fastnet:luci-i18n-fastnet-zh-cn \
+              luci-app-cloudflarespeedtest:luci-i18n-cloudflarespeedtest-zh-cn; do
               app="${pair%%:*}"
               i18n="${pair##*:}"
               # Only add the translation when its app is actually selected;

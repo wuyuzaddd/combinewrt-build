@@ -762,6 +762,50 @@
       "subdir": ".",
       "recipe": "local:luci-i18n-glass-zh-cn",
       "recipeHash": "ba4448994b1d5f34b158f145279684a9b774d1c4b2ac1b9806f3873f82ef887a"
+    },
+    {
+      "name": "luci-app-cloudflarespeedtest",
+      "source": "extension",
+      "pin": "3e1973406f4ea00b8e4120160ed4acae82fd0d0d",
+      "license": "AGPL-3.0-only",
+      "publicAllowed": true,
+      "strategy": "rebuild",
+      "targets": [
+        "x86/64"
+      ],
+      "patches": [],
+      "i18n": {
+        "status": "curated",
+        "title": "CloudflareSpeedTest",
+        "description": "Cloudflare IP 优选与自动应用（原版 CloudflareSpeedTest）"
+      },
+      "repo": "stevenjoezhang/luci-app-cloudflarespeedtest",
+      "ref": "3e1973406f4ea00b8e4120160ed4acae82fd0d0d",
+      "subdir": ".",
+      "recipe": "github:stevenjoezhang/luci-app-cloudflarespeedtest@3e1973406f4ea00b8e4120160ed4acae82fd0d0d/.",
+      "recipeHash": "3fa4bdc4c99af7f751bfb6b034ef9e91359a615b5c8be97793b9b4f002c77b13"
+    },
+    {
+      "name": "luci-i18n-cloudflarespeedtest-zh-cn",
+      "source": "extension",
+      "pin": "3e1973406f4ea00b8e4120160ed4acae82fd0d0d",
+      "license": "AGPL-3.0-only",
+      "publicAllowed": true,
+      "strategy": "rebuild",
+      "targets": [
+        "x86/64"
+      ],
+      "patches": [],
+      "i18n": {
+        "status": "curated",
+        "title": "CloudflareSpeedTest 简体中文",
+        "description": "CloudflareSpeedTest 面板简体中文语言包"
+      },
+      "repo": "stevenjoezhang/luci-app-cloudflarespeedtest",
+      "ref": "3e1973406f4ea00b8e4120160ed4acae82fd0d0d",
+      "subdir": ".",
+      "recipe": "local:luci-i18n-cloudflarespeedtest-zh-cn",
+      "recipeHash": "10f8d64aebd3867ac51af06b368ac769733c010b9cd57504453400db77f09bc3"
     }
   ]
 }
