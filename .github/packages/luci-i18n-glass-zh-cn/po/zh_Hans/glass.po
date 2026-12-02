@@ -1,0 +1,110 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+msgid "Glass Theme"
+msgstr "Glass 主题"
+
+msgid "Configure the appearance of the Glass theme. Changes take effect after saving and refreshing the page."
+msgstr "配置 Glass 主题外观。保存并刷新页面后生效。"
+
+msgid "General"
+msgstr "常规"
+
+msgid "Theme mode"
+msgstr "主题模式"
+
+msgid "Auto (follow system)"
+msgstr "自动（跟随系统）"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Controls the overall appearance. \"Normal\" follows the system preference."
+msgstr "控制整体外观。“常规”跟随系统偏好。"
+
+msgid "Header status bar"
+msgstr "顶部状态栏"
+
+msgid "Show live system stats (CPU, RAM, network, uptime)"
+msgstr "显示实时系统状态（CPU、内存、网络、运行时间）"
+
+msgid "Base font size"
+msgstr "基础字体大小"
+
+msgid "Scales all text in the theme. Larger values improve readability on high-DPI displays."
+msgstr "缩放主题中的所有文字。较大值更适合高 DPI 屏幕。"
+
+msgid "Small (13px)"
+msgstr "小（13px）"
+
+msgid "Normal (14px)"
+msgstr "常规（14px）"
+
+msgid "Large (16px)"
+msgstr "大（16px）"
+
+msgid "Extra Large (18px)"
+msgstr "超大（18px）"
+
+msgid "Background"
+msgstr "背景"
+
+msgid "Current background"
+msgstr "当前背景"
+
+msgid "No background set. Upload an image or video named \"bg\" (e.g. bg.jpg, bg.png, bg.mp4)"
+msgstr "尚未设置背景。请上传名为“bg”的图片或视频（如 bg.jpg、bg.png、bg.mp4）。"
+
+msgid "Panel transparency"
+msgstr "面板透明度"
+
+msgid "Background opacity of glass panels (0 = fully transparent, 1 = fully opaque)"
+msgstr "玻璃面板的背景不透明度（0 = 完全透明，1 = 完全不透明）"
+
+msgid "Background opacity of glass panels in dark mode (0 = fully transparent, 1 = fully opaque)"
+msgstr "深色模式下玻璃面板的背景不透明度（0 = 完全透明，1 = 完全不透明）"
+
+msgid "Blur intensity (px)"
+msgstr "模糊强度（px）"
+
+msgid "Backdrop blur radius for glass panels. Higher values create a more frosted appearance."
+msgstr "玻璃面板的背景模糊半径。数值越大，磨砂效果越强。"
+
+msgid "Backdrop blur radius for glass panels in dark mode."
+msgstr "深色模式下玻璃面板的背景模糊半径。"
+
+msgid "glass Effects — Light Mode"
+msgstr "玻璃特效 — 浅色模式"
+
+msgid "Glass Effects — Light Mode"
+msgstr "玻璃特效 — 浅色模式"
+
+msgid "Glass Effects — Dark Mode"
+msgstr "玻璃特效 — 深色模式"
+
+msgid "Primary color (light mode)"
+msgstr "主色调（浅色模式）"
+
+msgid "Primary color (dark mode)"
+msgstr "主色调（深色模式）"
+
+msgid "Accent Colors"
+msgstr "强调色"
+
+msgid "Accent color used for active elements, links, and buttons in light mode."
+msgstr "浅色模式下用于活动元素、链接和按钮的强调色。"
+
+msgid "Accent color used for active elements, links, and buttons in dark mode."
+msgstr "深色模式下用于活动元素、链接和按钮的强调色。"
+
+msgid "Active"
+msgstr "启用"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Apply"
+msgstr "应用"

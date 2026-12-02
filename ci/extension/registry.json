@@ -740,6 +740,28 @@
       "subdir": ".",
       "recipe": "local:luci-i18n-fastnet-zh-cn",
       "recipeHash": "e7c9f73233606c77de1dfb160054b25d35f20f8f8679831cf947445fdb04afb2"
+    },
+    {
+      "name": "luci-i18n-glass-zh-cn",
+      "source": "extension",
+      "pin": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "license": "Apache-2.0",
+      "publicAllowed": true,
+      "strategy": "rebuild",
+      "targets": [
+        "x86/64"
+      ],
+      "patches": [],
+      "i18n": {
+        "status": "curated",
+        "title": "Glass 主题简体中文",
+        "description": "Glass 主题设置页简体中文语言包"
+      },
+      "repo": "wuyuzaddd/combinewrt-packages",
+      "ref": "7304de9ea77c9f29d06e74b05dd7528118a9cb38",
+      "subdir": ".",
+      "recipe": "local:luci-i18n-glass-zh-cn",
+      "recipeHash": "ba4448994b1d5f34b158f145279684a9b774d1c4b2ac1b9806f3873f82ef887a"
     }
   ]
 }
