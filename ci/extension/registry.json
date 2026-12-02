@@ -783,7 +783,8 @@
       "ref": "3e1973406f4ea00b8e4120160ed4acae82fd0d0d",
       "subdir": ".",
       "recipe": "github:stevenjoezhang/luci-app-cloudflarespeedtest@3e1973406f4ea00b8e4120160ed4acae82fd0d0d/.",
-      "recipeHash": "3fa4bdc4c99af7f751bfb6b034ef9e91359a615b5c8be97793b9b4f002c77b13"
+      "recipeHash": "3fa4bdc4c99af7f751bfb6b034ef9e91359a615b5c8be97793b9b4f002c77b13",
+      "preferred": true
     },
     {
       "name": "luci-i18n-cloudflarespeedtest-zh-cn",
@@ -805,7 +806,8 @@
       "ref": "3e1973406f4ea00b8e4120160ed4acae82fd0d0d",
       "subdir": ".",
       "recipe": "local:luci-i18n-cloudflarespeedtest-zh-cn",
-      "recipeHash": "10f8d64aebd3867ac51af06b368ac769733c010b9cd57504453400db77f09bc3"
+      "recipeHash": "10f8d64aebd3867ac51af06b368ac769733c010b9cd57504453400db77f09bc3",
+      "preferred": true
     }
   ]
 }
