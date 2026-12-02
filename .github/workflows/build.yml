@@ -543,6 +543,70 @@ jobs:
             echo "verified package: $pkg"
           done < /tmp/combinewrt-top-level.txt
 
+      - name: Apply LuCI compatibility files
+        # Small fixes that are not worth rebuilding an upstream package for:
+        # the jell nginx-manager view includes cbi/tabmenu, which this LuCI
+        # image does not ship; alpha-config's JS form needs an existing UCI
+        # file; both are safe no-ops when the app is absent.
+        run: |
+          set -euo pipefail
+          source .github/scripts/fail.sh
+          cd ib
+          IMAGE_TYPE=$(jq -r .imageType ../plan.json)
+          if [ "$IMAGE_TYPE" != "ext4-efi" ]; then
+            echo "compatibility files: unsupported image type $IMAGE_TYPE; skipping"
+            exit 0
+          fi
+          ARTIFACT="${BUILD_ARTIFACT}"
+          IMG=$(find bin/targets -type f -name "$ARTIFACT" | head -1)
+          if [ -z "$IMG" ]; then
+            fail package-artifact "" "" "" "expected artifact $ARTIFACT was not produced"
+          fi
+          ROOT=$(mktemp -d)
+          RAW=$(mktemp --suffix=.img)
+          LOOP=""
+          cleanup() {
+            set +e
+            if mountpoint -q "$ROOT"; then sudo umount "$ROOT"; fi
+            if [ -n "$LOOP" ]; then sudo losetup -d "$LOOP"; fi
+            rm -rf "$ROOT" "$RAW"
+          }
+          trap cleanup EXIT
+          gzip -dc "$IMG" > "$RAW"
+          LOOP=$(sudo losetup -Pf --show "$RAW")
+          MOUNTED=""
+          for part in "$LOOP"p*; do
+            if sudo mount "$part" "$ROOT" 2>/dev/null; then
+              if [ -f "$ROOT/lib/apk/db/installed" ]; then MOUNTED="$part"; break; fi
+              sudo umount "$ROOT"
+            fi
+          done
+          if [ -z "$MOUNTED" ]; then
+            fail build-image "" "" "" "no apk rootfs partition found in $ARTIFACT"
+          fi
+          APK=staging_dir/host/bin/apk
+          FEED_TARGET=$(jq -r '.composition.feedSet.feedTarget' ../plan.json)
+          if sudo "$APK" --root "$ROOT" --arch "$FEED_TARGET" info -e luci-app-nginx-manager >/dev/null 2>&1; then
+            if [ ! -f "$ROOT/usr/lib/lua/luci/view/cbi/tabmenu.htm" ]; then
+              mkdir -p "$ROOT/usr/lib/lua/luci/view/cbi"
+              printf '<!-- cbi/tabmenu: intentionally empty compatibility shim -->\n' \
+                | sudo tee "$ROOT/usr/lib/lua/luci/view/cbi/tabmenu.htm" >/dev/null
+              echo "installed cbi/tabmenu.htm compatibility shim"
+            fi
+          fi
+          if sudo "$APK" --root "$ROOT" --arch "$FEED_TARGET" info -e luci-app-alpha-config >/dev/null 2>&1; then
+            if [ ! -f "$ROOT/etc/config/alpha" ]; then
+              sudo touch "$ROOT/etc/config/alpha"
+              echo "created empty /etc/config/alpha"
+            fi
+          fi
+          sudo umount "$ROOT"
+          MOUNTED=""
+          sudo losetup -d "$LOOP"
+          LOOP=""
+          gzip -c "$RAW" > "$IMG"
+          echo "LuCI compatibility files applied"
+
       - name: Replace official AdGuardHome with JaneCCP
         # The official feed owns the package name and has a much higher version,
         # so ImageBuilder installs it first. Replace it inside the generated
