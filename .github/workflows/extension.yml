@@ -208,7 +208,7 @@ jobs:
       - name: Fetch ${{ matrix.package }} sources
         # `local:` recipes live in this repository and are staged from the
         # checkout; every other entry is fetched from its pinned upstream commit.
-        if: matrix.local != true && matrix.strategy != 'binary'
+        if: matrix.local != true
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/src"
@@ -277,12 +277,6 @@ jobs:
           EXT_LICENSE: ${{ matrix.license }}
         run: |
           set -euo pipefail
-          if [ "${{ matrix.strategy }}" = "binary" ]; then
-            # Prebuilt ingestion: verify the pinned release bundle, extract the
-            # apk payload with apk-tools and sign a fresh package of our own.
-            scripts/repack-binary-package.sh "${{ matrix.package }}"
-            exit 0
-          fi
           if [ "${{ matrix.local }}" = "true" ]; then
             source_dir="$RUNNER_TEMP/pkg"
           elif [ "$EXT_SUBDIR" = "." ]; then
@@ -292,11 +286,11 @@ jobs:
           fi
           scripts/build-extension-package.sh "$RUNNER_TEMP/sdk" "$source_dir" "${{ matrix.package }}"
 
-      - name: Download apk-tools 3.0.9
+      - name: Download apk-tools 3.0.15
         run: |
           set -euo pipefail
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/apk-tools.apk" \
-            https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/apk-tools-static-3.0.9-r0.apk
+            https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/apk-tools-static-3.0.15-r0.apk
           mkdir -p "$RUNNER_TEMP/apkstatic"
           tar -xzf "$RUNNER_TEMP/apk-tools.apk" -C "$RUNNER_TEMP/apkstatic" --ignore-zeros
 
@@ -383,11 +377,11 @@ jobs:
           path: artifacts
           merge-multiple: true
 
-      - name: Download apk-tools 3.0.9
+      - name: Download apk-tools 3.0.15
         run: |
           set -euo pipefail
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/apk-tools.apk" \
-            https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/apk-tools-static-3.0.9-r0.apk
+            https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/apk-tools-static-3.0.15-r0.apk
           mkdir -p "$RUNNER_TEMP/apkstatic"
           tar -xzf "$RUNNER_TEMP/apk-tools.apk" -C "$RUNNER_TEMP/apkstatic" --ignore-zeros
 
@@ -421,8 +415,7 @@ jobs:
           node scripts/check-official-overlap.mjs \
             --manifest build/manifest.json \
             "${official_args[@]}" \
-            --apk-tool "$RUNNER_TEMP/apkstatic/sbin/apk.static" \
-            --allow "$(jq -r '[.packages[] | select(.allowOfficialCollision == true) | .name] | join(",")' ci/extension/registry.json)"
+            --apk-tool "$RUNNER_TEMP/apkstatic/sbin/apk.static"
 
       - name: Bundle dependency test
         run: |
