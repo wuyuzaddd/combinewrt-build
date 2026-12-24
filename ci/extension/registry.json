@@ -149,9 +149,9 @@
       "name": "luci-theme-aurora",
       "source": "extension",
       "repo": "eamonxg/luci-theme-aurora",
-      "ref": "298dbcc74ddf820923a51285fb0826d429e5d7ca",
+      "ref": "1e0488f3e521e965a18e6ee7735085f01dd07019",
       "subdir": ".",
-      "pin": "298dbcc74ddf820923a51285fb0826d429e5d7ca",
+      "pin": "1e0488f3e521e965a18e6ee7735085f01dd07019",
       "license": "Apache-2.0",
       "publicAllowed": true,
       "strategy": "rebuild",
@@ -159,13 +159,13 @@
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:eamonxg/luci-theme-aurora@298dbcc74ddf820923a51285fb0826d429e5d7ca/.",
+      "recipe": "github:eamonxg/luci-theme-aurora@1e0488f3e521e965a18e6ee7735085f01dd07019/.",
       "i18n": {
         "status": "curated",
         "title": "Aurora 主题",
         "description": "极光渐变主题，来源 eamonxg/luci-theme-aurora。"
       },
-      "recipeHash": "0dd309e77897eac906b56c49a92a5ed7ed456d04bc76400c254f0fb885094370"
+      "recipeHash": "5084609a294a7e3918b43b1a4194e243247cde26779aeec5d0579dc0589ed2e1"
     },
     {
       "name": "luci-app-openclash",
@@ -246,9 +246,9 @@
       "name": "luci-app-store",
       "source": "extension",
       "repo": "istoreos/istore",
-      "ref": "a97ace34f2da358a015b094d326bba2697697f2e",
+      "ref": "326d21c5a9246f7828db4314349fb2483faf10b0",
       "subdir": "luci/luci-app-store",
-      "pin": "a97ace34f2da358a015b094d326bba2697697f2e",
+      "pin": "326d21c5a9246f7828db4314349fb2483faf10b0",
       "license": "MIT",
       "publicAllowed": true,
       "strategy": "rebuild",
@@ -256,21 +256,21 @@
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:istoreos/istore@a97ace34f2da358a015b094d326bba2697697f2e/luci/luci-app-store",
+      "recipe": "github:istoreos/istore@326d21c5a9246f7828db4314349fb2483faf10b0/luci/luci-app-store",
       "i18n": {
         "status": "curated",
         "title": "iStore 应用商店",
         "description": "官方 istoreos/istore 源码重建（MIT）。注意其 /bin/is-opkg 会用 apk --allow-untrusted 从 istore.istoreos.com 安装，本项目只发布软件包、不改变该运行时行为。"
       },
-      "recipeHash": "fdbe09071e0c6245e9658951563650dcbb42ecbfd4061c7f263af587a05f622a"
+      "recipeHash": "abab8461e9d89662de6c5adb9b1561db4c9f0fee27c6215899f640a07236d867"
     },
     {
       "name": "luci-lib-taskd",
       "source": "extension",
       "repo": "istoreos/istore",
-      "ref": "a97ace34f2da358a015b094d326bba2697697f2e",
+      "ref": "326d21c5a9246f7828db4314349fb2483faf10b0",
       "subdir": "luci/luci-lib-taskd",
-      "pin": "a97ace34f2da358a015b094d326bba2697697f2e",
+      "pin": "326d21c5a9246f7828db4314349fb2483faf10b0",
       "license": "MIT",
       "publicAllowed": true,
       "strategy": "rebuild",
@@ -278,20 +278,20 @@
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:istoreos/istore@a97ace34f2da358a015b094d326bba2697697f2e/luci/luci-lib-taskd",
+      "recipe": "github:istoreos/istore@326d21c5a9246f7828db4314349fb2483faf10b0/luci/luci-lib-taskd",
       "i18n": {
         "status": "curated",
         "title": "iStore 任务库（LuCI）"
       },
-      "recipeHash": "d0c7cbd42a2d45b5a63e8764cd29a4ad9f14edd1378fa6a6a0f8dadaf1e69021"
+      "recipeHash": "34b7f803fc6360b05f4ad95e16cc7d977feaaae0694049e2d068914b6503a447"
     },
     {
       "name": "luci-lib-xterm",
       "source": "extension",
       "repo": "istoreos/istore",
-      "ref": "a97ace34f2da358a015b094d326bba2697697f2e",
+      "ref": "326d21c5a9246f7828db4314349fb2483faf10b0",
       "subdir": "luci/luci-lib-xterm",
-      "pin": "a97ace34f2da358a015b094d326bba2697697f2e",
+      "pin": "326d21c5a9246f7828db4314349fb2483faf10b0",
       "license": "MIT",
       "publicAllowed": true,
       "strategy": "rebuild",
@@ -299,20 +299,20 @@
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:istoreos/istore@a97ace34f2da358a015b094d326bba2697697f2e/luci/luci-lib-xterm",
+      "recipe": "github:istoreos/istore@326d21c5a9246f7828db4314349fb2483faf10b0/luci/luci-lib-xterm",
       "i18n": {
         "status": "curated",
         "title": "xterm.js 库（LuCI）"
       },
-      "recipeHash": "da0d2d173507c86f0247a2a0a89dd2d3e329aa112b21be29000b7a0be105e6ac"
+      "recipeHash": "3154c20faacaae7e5cecfbb6a69362464e7a70f45bb17e8aba1f4514978fb359"
     },
     {
       "name": "taskd",
       "source": "extension",
       "repo": "istoreos/istore",
-      "ref": "a97ace34f2da358a015b094d326bba2697697f2e",
+      "ref": "326d21c5a9246f7828db4314349fb2483faf10b0",
       "subdir": "luci/taskd",
-      "pin": "a97ace34f2da358a015b094d326bba2697697f2e",
+      "pin": "326d21c5a9246f7828db4314349fb2483faf10b0",
       "license": "MIT",
       "publicAllowed": true,
       "strategy": "rebuild",
@@ -320,12 +320,12 @@
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:istoreos/istore@a97ace34f2da358a015b094d326bba2697697f2e/luci/taskd",
+      "recipe": "github:istoreos/istore@326d21c5a9246f7828db4314349fb2483faf10b0/luci/taskd",
       "i18n": {
         "status": "curated",
         "title": "taskd 后台任务管理"
       },
-      "recipeHash": "da9d20b8825bf23396023e5f4a026d73e6724429736a5f28b3f29793e647b6dc"
+      "recipeHash": "1cb84457805d289fa6b814a6ad10da00d5c3a13dcec419846b0b9ee68f6f4971"
     },
     {
       "name": "luci-app-partexp",
@@ -444,9 +444,9 @@
       "name": "linkease-app-entry",
       "source": "extension",
       "repo": "istoreos/istoreos-app-hub",
-      "ref": "bdec3c9e76b0b09879744d3262a5b5de98141e12",
+      "ref": "32453c205fa636203364f9ae2aee9100dee411ba",
       "subdir": "apps/linkeasefull/linkease-app-entry",
-      "pin": "bdec3c9e76b0b09879744d3262a5b5de98141e12",
+      "pin": "32453c205fa636203364f9ae2aee9100dee411ba",
       "license": "Apache-2.0",
       "publicAllowed": true,
       "strategy": "rebuild",
@@ -454,16 +454,16 @@
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:istoreos/istoreos-app-hub@bdec3c9e76b0b09879744d3262a5b5de98141e12/apps/linkeasefull/linkease-app-entry",
-      "recipeHash": "319648bf89becbd36f5bbe3111d9a2c5417a48c8e808fb8851cf654a5de00bd0"
+      "recipe": "github:istoreos/istoreos-app-hub@32453c205fa636203364f9ae2aee9100dee411ba/apps/linkeasefull/linkease-app-entry",
+      "recipeHash": "f9288ae47c491d418d0fddeec442281494455d233e1884d3dcc43fa3eae2e221"
     },
     {
       "name": "fastnet",
       "source": "extension",
       "repo": "linkease/openwrt-app-actions",
-      "ref": "c1270be50be1e0ddda7572e882572664990e567c",
+      "ref": "28a831a3456e96c7146d9405b3e8c53130af611e",
       "subdir": "applications/fastnet",
-      "pin": "c1270be50be1e0ddda7572e882572664990e567c",
+      "pin": "28a831a3456e96c7146d9405b3e8c53130af611e",
       "license": "GPL-3.0-only",
       "publicAllowed": true,
       "strategy": "rebuild",
@@ -471,8 +471,8 @@
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:linkease/openwrt-app-actions@c1270be50be1e0ddda7572e882572664990e567c/applications/fastnet",
-      "recipeHash": "2e4f0d2ab3f0038e31fce51717556b84fdecd60fcb32ced376df6fcc1f306ee3",
+      "recipe": "github:linkease/openwrt-app-actions@28a831a3456e96c7146d9405b3e8c53130af611e/applications/fastnet",
+      "recipeHash": "58c29a7bc32754a501ccafeb3e056394052745165257994e30741331886958de",
       "i18n": {
         "status": "curated",
         "title": "FastNet 网络测速",
@@ -667,9 +667,9 @@
       "name": "luci-app-fastnet",
       "source": "extension",
       "repo": "linkease/openwrt-app-actions",
-      "ref": "c1270be50be1e0ddda7572e882572664990e567c",
+      "ref": "28a831a3456e96c7146d9405b3e8c53130af611e",
       "subdir": "applications/luci-app-fastnet",
-      "pin": "c1270be50be1e0ddda7572e882572664990e567c",
+      "pin": "28a831a3456e96c7146d9405b3e8c53130af611e",
       "license": "Apache-2.0",
       "publicAllowed": true,
       "strategy": "rebuild",
@@ -677,16 +677,16 @@
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:linkease/openwrt-app-actions@c1270be50be1e0ddda7572e882572664990e567c/applications/luci-app-fastnet",
-      "recipeHash": "317071257644cae65454879f81ff638c31471b7cea0ae702cb2268bddafb02b6"
+      "recipe": "github:linkease/openwrt-app-actions@28a831a3456e96c7146d9405b3e8c53130af611e/applications/luci-app-fastnet",
+      "recipeHash": "f8960d4b32b643e533cd37ce720bc1a3ca0a29aade785043d2253fec8ad8be24"
     },
     {
       "name": "luci-lib-linkeaseauth",
       "source": "extension",
       "repo": "istoreos/istoreos-app-hub",
-      "ref": "bdec3c9e76b0b09879744d3262a5b5de98141e12",
+      "ref": "32453c205fa636203364f9ae2aee9100dee411ba",
       "subdir": "apps/linkeasefull/luci-lib-linkeaseauth",
-      "pin": "bdec3c9e76b0b09879744d3262a5b5de98141e12",
+      "pin": "32453c205fa636203364f9ae2aee9100dee411ba",
       "license": "Apache-2.0",
       "publicAllowed": true,
       "strategy": "rebuild",
@@ -694,8 +694,8 @@
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:istoreos/istoreos-app-hub@bdec3c9e76b0b09879744d3262a5b5de98141e12/apps/linkeasefull/luci-lib-linkeaseauth",
-      "recipeHash": "a719ed6eeb27384104bbff00c89d07c474416ca4f239f5b8857df1fad40f7597"
+      "recipe": "github:istoreos/istoreos-app-hub@32453c205fa636203364f9ae2aee9100dee411ba/apps/linkeasefull/luci-lib-linkeaseauth",
+      "recipeHash": "7e5e2ea12a81e35a828828ccb9d5ec79140ff16c555cb8e19064561355acbba1"
     },
     {
       "name": "luci-i18n-adguardhome-zh-cn",
