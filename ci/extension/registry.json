@@ -444,9 +444,9 @@
       "name": "linkease-app-entry",
       "source": "extension",
       "repo": "istoreos/istoreos-app-hub",
-      "ref": "d09b6108efd5c9a9d2dc34832f1a29428dfaa89e",
+      "ref": "9fce5ceb6751db946a3b372e24db18e7bbc992f1",
       "subdir": "apps/linkeasefull/linkease-app-entry",
-      "pin": "d09b6108efd5c9a9d2dc34832f1a29428dfaa89e",
+      "pin": "9fce5ceb6751db946a3b372e24db18e7bbc992f1",
       "license": "Apache-2.0",
       "publicAllowed": true,
       "strategy": "rebuild",
@@ -454,16 +454,16 @@
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:istoreos/istoreos-app-hub@d09b6108efd5c9a9d2dc34832f1a29428dfaa89e/apps/linkeasefull/linkease-app-entry",
-      "recipeHash": "099f1c056e6dd4d52a8e3fd241b35fa491720ff5e79064ff3dda269ab299e583"
+      "recipe": "github:istoreos/istoreos-app-hub@9fce5ceb6751db946a3b372e24db18e7bbc992f1/apps/linkeasefull/linkease-app-entry",
+      "recipeHash": "d1db6c433a483870d5140a9fbc6c8effa12bd3bb98a8f0362e03c5cdb6842822"
     },
     {
       "name": "fastnet",
       "source": "extension",
       "repo": "linkease/openwrt-app-actions",
-      "ref": "a9e85b35cb33ab3cc18039e6f648f1b2c0ae00d6",
+      "ref": "ddc80c9056eb0473c0cc72fe7d86f11ba42ede40",
       "subdir": "applications/fastnet",
-      "pin": "a9e85b35cb33ab3cc18039e6f648f1b2c0ae00d6",
+      "pin": "ddc80c9056eb0473c0cc72fe7d86f11ba42ede40",
       "license": "GPL-3.0-only",
       "publicAllowed": true,
       "strategy": "rebuild",
@@ -471,8 +471,8 @@
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:linkease/openwrt-app-actions@a9e85b35cb33ab3cc18039e6f648f1b2c0ae00d6/applications/fastnet",
-      "recipeHash": "93bf6e58e884f40d782c2b6635141159d9d8a35355c3b84ae4ba56e875911a7e",
+      "recipe": "github:linkease/openwrt-app-actions@ddc80c9056eb0473c0cc72fe7d86f11ba42ede40/applications/fastnet",
+      "recipeHash": "b684c5a41a6ffebff975599dc0327d9f04397223237d4ef20ab5f0fff0998863",
       "i18n": {
         "status": "curated",
         "title": "FastNet 网络测速",
@@ -667,9 +667,9 @@
       "name": "luci-app-fastnet",
       "source": "extension",
       "repo": "linkease/openwrt-app-actions",
-      "ref": "a9e85b35cb33ab3cc18039e6f648f1b2c0ae00d6",
+      "ref": "ddc80c9056eb0473c0cc72fe7d86f11ba42ede40",
       "subdir": "applications/luci-app-fastnet",
-      "pin": "a9e85b35cb33ab3cc18039e6f648f1b2c0ae00d6",
+      "pin": "ddc80c9056eb0473c0cc72fe7d86f11ba42ede40",
       "license": "Apache-2.0",
       "publicAllowed": true,
       "strategy": "rebuild",
@@ -677,16 +677,16 @@
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:linkease/openwrt-app-actions@a9e85b35cb33ab3cc18039e6f648f1b2c0ae00d6/applications/luci-app-fastnet",
-      "recipeHash": "ca94c3e13044df556e10e19ce8c28b7f69e8d89c24d794c0c809f515a4f8c296"
+      "recipe": "github:linkease/openwrt-app-actions@ddc80c9056eb0473c0cc72fe7d86f11ba42ede40/applications/luci-app-fastnet",
+      "recipeHash": "100882dbad042e114a543b6f1b2a7f1a51a223df0442228a9cf582f89d7a730d"
     },
     {
       "name": "luci-lib-linkeaseauth",
       "source": "extension",
       "repo": "istoreos/istoreos-app-hub",
-      "ref": "d09b6108efd5c9a9d2dc34832f1a29428dfaa89e",
+      "ref": "9fce5ceb6751db946a3b372e24db18e7bbc992f1",
       "subdir": "apps/linkeasefull/luci-lib-linkeaseauth",
-      "pin": "d09b6108efd5c9a9d2dc34832f1a29428dfaa89e",
+      "pin": "9fce5ceb6751db946a3b372e24db18e7bbc992f1",
       "license": "Apache-2.0",
       "publicAllowed": true,
       "strategy": "rebuild",
@@ -694,8 +694,8 @@
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:istoreos/istoreos-app-hub@d09b6108efd5c9a9d2dc34832f1a29428dfaa89e/apps/linkeasefull/luci-lib-linkeaseauth",
-      "recipeHash": "641131786bc08409e6e415939911660890e402b724087da65985c9641d837f4b"
+      "recipe": "github:istoreos/istoreos-app-hub@9fce5ceb6751db946a3b372e24db18e7bbc992f1/apps/linkeasefull/luci-lib-linkeaseauth",
+      "recipeHash": "73e43bec5064326315849cc8a933cf2ef744becde7cb5889301c71eec797b4ec"
     },
     {
       "name": "luci-i18n-adguardhome-zh-cn",
