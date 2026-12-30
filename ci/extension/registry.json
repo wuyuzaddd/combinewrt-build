@@ -444,9 +444,9 @@
       "name": "linkease-app-entry",
       "source": "extension",
       "repo": "istoreos/istoreos-app-hub",
-      "ref": "de3ebdc986657273ac0c8daef0a42230ef59fa1d",
+      "ref": "4de12ecba9ed58aa8fc5194efcf0df442f72475f",
       "subdir": "apps/linkeasefull/linkease-app-entry",
-      "pin": "de3ebdc986657273ac0c8daef0a42230ef59fa1d",
+      "pin": "4de12ecba9ed58aa8fc5194efcf0df442f72475f",
       "license": "Apache-2.0",
       "publicAllowed": true,
       "strategy": "rebuild",
@@ -454,8 +454,8 @@
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:istoreos/istoreos-app-hub@de3ebdc986657273ac0c8daef0a42230ef59fa1d/apps/linkeasefull/linkease-app-entry",
-      "recipeHash": "4fa37b6b7b8d34c13eb910a25de1f7beae4217d3f5febcfeba2de8c5597598c6"
+      "recipe": "github:istoreos/istoreos-app-hub@4de12ecba9ed58aa8fc5194efcf0df442f72475f/apps/linkeasefull/linkease-app-entry",
+      "recipeHash": "bc4309086fc5946ca10cb586a2883d54a54390da004aa5e616288a631fef82d0"
     },
     {
       "name": "fastnet",
@@ -684,9 +684,9 @@
       "name": "luci-lib-linkeaseauth",
       "source": "extension",
       "repo": "istoreos/istoreos-app-hub",
-      "ref": "de3ebdc986657273ac0c8daef0a42230ef59fa1d",
+      "ref": "4de12ecba9ed58aa8fc5194efcf0df442f72475f",
       "subdir": "apps/linkeasefull/luci-lib-linkeaseauth",
-      "pin": "de3ebdc986657273ac0c8daef0a42230ef59fa1d",
+      "pin": "4de12ecba9ed58aa8fc5194efcf0df442f72475f",
       "license": "Apache-2.0",
       "publicAllowed": true,
       "strategy": "rebuild",
@@ -694,8 +694,8 @@
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:istoreos/istoreos-app-hub@de3ebdc986657273ac0c8daef0a42230ef59fa1d/apps/linkeasefull/luci-lib-linkeaseauth",
-      "recipeHash": "bdfda4a3bd5df19312508a1f3f65638a7d8019e39c279a3d96efea654002583a"
+      "recipe": "github:istoreos/istoreos-app-hub@4de12ecba9ed58aa8fc5194efcf0df442f72475f/apps/linkeasefull/luci-lib-linkeaseauth",
+      "recipeHash": "0ca34122aae9384291ce66c8e01f9c804fdceeb8540ff5600f8d3822e3e0aa3b"
     },
     {
       "name": "luci-i18n-adguardhome-zh-cn",
