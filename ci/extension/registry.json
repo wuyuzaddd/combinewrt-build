@@ -149,9 +149,9 @@
       "name": "luci-theme-aurora",
       "source": "extension",
       "repo": "eamonxg/luci-theme-aurora",
-      "ref": "d297158b006d2cbfb5b31dd04c1a67c6fa0667a4",
+      "ref": "6b5d411e44a6c75a98d4d6ce88e7ed5e9c04ba9e",
       "subdir": ".",
-      "pin": "d297158b006d2cbfb5b31dd04c1a67c6fa0667a4",
+      "pin": "6b5d411e44a6c75a98d4d6ce88e7ed5e9c04ba9e",
       "license": "Apache-2.0",
       "publicAllowed": true,
       "strategy": "rebuild",
@@ -159,13 +159,13 @@
         "x86/64"
       ],
       "patches": [],
-      "recipe": "github:eamonxg/luci-theme-aurora@d297158b006d2cbfb5b31dd04c1a67c6fa0667a4/.",
+      "recipe": "github:eamonxg/luci-theme-aurora@6b5d411e44a6c75a98d4d6ce88e7ed5e9c04ba9e/.",
       "i18n": {
         "status": "curated",
         "title": "Aurora 主题",
         "description": "极光渐变主题，来源 eamonxg/luci-theme-aurora。"
       },
-      "recipeHash": "88d19eec78403d8ec414cb3c557d2b26b6bed3bc915d81bc48e2363ed73e807a"
+      "recipeHash": "8a1b1826c332142c5fb87b5905ae2bdc7d950c70f6992565ad6c67b2d6d3133d"
     },
     {
       "name": "luci-app-openclash",
